@@ -29,6 +29,9 @@ type IconName =
   | 'keyboard'
   | 'cadence'
   | 'radar'
+  | 'rl'
+  | 'calendar'
+  | 'showcase'
   | 'github'
 
 const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '')
@@ -127,6 +130,29 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
         <circle cx="12" cy="12" r="4.5" />
         <path d="M12 12 18.4 5.6" />
         <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+      </>
+    ),
+    rl: (
+      <>
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+        <path d="M13.5 20.5 20 14m-4.5 0H20v4.5" />
+      </>
+    ),
+    calendar: (
+      <>
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+        <path d="M8 3v4M16 3v4M3.5 10h17" />
+        <path d="m9 15 2 2 4-4" />
+      </>
+    ),
+    showcase: (
+      <>
+        <rect x="3" y="4" width="18" height="16" rx="2.5" />
+        <path d="M3 9h18M7 6.5h.01M10 6.5h.01" />
+        <rect x="6.5" y="12" width="4.5" height="5" rx="1" />
+        <path d="M14 13h4M14 16h2.5" />
       </>
     ),
     github: (

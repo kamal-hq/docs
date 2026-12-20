@@ -64,6 +64,10 @@ export const sec13fAutopilotDocs: ProjectDocumentation = {
                   title: 'Sinovac Biotech Ltd (SVA, CUSIP P8696W104) — 4 Active Zero-Value Rows',
                   detail: 'Both CalPERS (68,732 shares) and Renaissance Technologies (1,312,520 shares) reported active long holdings in SVA across 2026-Q1 and 2026-Q2 with value_usd = 0 (shares > 0, qoq_change_flag = UNCHANGED). Accounting for these 4 active zero-value rows restores exact mathematical parity: 22,853 (Q1 active) + 24,012 (Q2 active) + 3,446 (exited) = 50,311 total holdings.',
                 },
+                {
+                  title: 'Consecutive Multi-Period Stock Splits (src/autopilot/splits.py & gateways/splits.py)',
+                  detail: 'Period-scoped KNOWN_SPLIT_OVERRIDES keyed by (cusip, to_period) ensure a Q2 split (e.g., BKNG 25-for-1, KLAC 10-for-1) is never re-applied in Q3+. Pairs strict and relaxed passive-holder split matching with refreshed Q3 seed caches (seed/cusip_cache.json, seed/split_cache.json) and tests/test_splits_multi_period.py.',
+                },
               ],
             },
           ],
@@ -194,7 +198,7 @@ export const sec13fAutopilotDocs: ProjectDocumentation = {
               rows: [
                 ['NullProvider', '--llm none', 'None', 'Generates a 100% deterministic research note template directly from FactsBundle with zero API tokens'],
                 ['ManualProvider', '--llm manual', 'None', 'Writes reports/<period>/prompt.md and raises NeedsManualInput until operator supplies response.md (or writes repair_prompt.md on validation failure)'],
-                ['GeminiProvider', '--llm gemini', 'GEMINI_API_KEY', 'Calls Google GenAI SDK with compact fact sheet only (no local paths or raw XML). Retries up to 3 times with targeted repair prompts; falls back to deterministic draft on HTTP 429'],
+                ['GeminiProvider', '--llm gemini', 'GEMINI_API_KEY', 'Calls Google GenAI SDK (gemini-3.8-flash in config.yaml) with compact fact sheet only (no local paths or raw XML). Retries up to 3 times with targeted repair prompts; falls back to deterministic draft on HTTP 429'],
               ],
             },
           ],
@@ -298,8 +302,8 @@ export const sec13fAutopilotDocs: ProjectDocumentation = {
                   detail: 'Top-level workflow permissions are contents: read. SEC_USER_AGENT is passed only to resolve_period and run_pipeline steps; GEMINI_API_KEY and OPENFIGI_API_KEY are scoped strictly to run_pipeline.',
                 },
                 {
-                  title: 'Fail-Fast Offline Pytest Gate Before PR Creation',
-                  detail: 'Because PRs opened by GITHUB_TOKEN do not trigger downstream workflows, autopilot.yml executes the offline pytest suite (including tests/test_workflow_security.py) before running the pipeline or calling gh pr create.',
+                  title: 'Fail-Fast Offline Pytest Gate & PR Review Preview',
+                  detail: 'Because PRs opened by GITHUB_TOKEN do not trigger downstream workflows, autopilot.yml executes the offline pytest suite (including tests/test_workflow_security.py) before running the pipeline or calling gh pr create (preview embedded in docs/images/pr_review_gate.png).',
                 },
               ],
             },

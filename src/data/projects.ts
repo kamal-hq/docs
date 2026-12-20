@@ -12,7 +12,7 @@ export type Project = {
   tags: string[]
   category: 'Intelligence' | 'Tools' | 'Infrastructure' | 'Data'
   accent: string
-  glyph: 'spark' | 'convert' | 'orbit' | 'signal' | 'lens' | 'keyboard' | 'cadence' | 'radar'
+  glyph: 'spark' | 'convert' | 'orbit' | 'signal' | 'lens' | 'keyboard' | 'cadence' | 'radar' | 'rl' | 'calendar' | 'showcase'
   repoUrl?: string
   liveUrl?: string
 }
@@ -40,7 +40,7 @@ export const manualProjects: Project[] = [
     version: 'v3.0',
     status: 'Production',
     summary:
-      'Async AI career and scholarship studio that analyzes a student CV in seconds and streams 11 on-demand research, SOP, and career capabilities.',
+      'Async AI career and scholarship studio with deterministic Track-Aware Rubric v2 scoring, 518 curated startup grants, an owner Faculty Bank, and 11 SSE-streamed capabilities.',
     tags: ['FastAPI', 'React 19', 'Groq', 'Redis/RQ', 'SQLite'],
     category: 'Intelligence',
     accent: '#ff5c35',
@@ -52,10 +52,10 @@ export const manualProjects: Project[] = [
     slug: 'deskconvert',
     code: 'D-02',
     title: 'DeskConvert',
-    version: 'v2.0.0',
+    version: 'v2.0.1',
     status: 'Production',
     summary:
-      'Privacy-first local PDF and image studio running 100% client-side in the browser via WebAssembly and as a native Windows desktop app.',
+      'Privacy-first local PDF and image studio running 100% client-side in the browser via WebAssembly and as a deadlock-free, SHA-256/smoke-gated Windows desktop app.',
     tags: ['React 19', 'TypeScript', 'WASM', 'PyMuPDF', 'WebView2'],
     category: 'Tools',
     accent: '#2b6dff',
@@ -70,7 +70,7 @@ export const manualProjects: Project[] = [
     version: 'v2.0.0',
     status: 'Production',
     summary:
-      'Zero-garbage longitudinal Pakistani Meta Ad Library intelligence engine tracking COD, Open-Parcel trust, WhatsApp funnels, PKR pricing, and 30+ day creative survival.',
+      'Zero-garbage longitudinal Pakistani Meta Ad Library intelligence engine rotating 112 search seeds with COD/WhatsApp tracking, single-owner cookie auth, and fail-closed Gemini budgets.',
     tags: ['Playwright', 'Supabase', 'React 19', 'Vercel API', 'Gemini 2.5'],
     category: 'Data',
     accent: '#e89422',
@@ -82,10 +82,10 @@ export const manualProjects: Project[] = [
     slug: 'typesimulator',
     code: 'T-02',
     title: 'TypeSimulator',
-    version: 'v2.0.0',
+    version: 'v2.0.2',
     status: 'Production',
     summary:
-      'OS-level humanized keystroke automation studio for Windows with log-normal biomechanical cadence, QWERTY typo simulation, Win32 Focus Guard, and an interactive browser sandbox.',
+      'OS-level humanized keystroke automation studio for Windows with native dark chrome, log-normal cadence, QWERTY typo simulation, Win32 Focus Guard, and an interactive browser sandbox.',
     tags: ['Python 3.10+', 'PyWebView', 'Win32 ctypes', 'React 19', 'pynput'],
     category: 'Tools',
     accent: '#06b6d4',
@@ -100,7 +100,7 @@ export const manualProjects: Project[] = [
     version: 'v1.0.0',
     status: 'Production',
     summary:
-      'Full-stack personal productivity, @dnd-kit Kanban, analytics, and calendar-scheduling web app with isolated multi-schema Supabase RLS, AES-256-GCM Google Calendar 2-way sync, and Zod-validated JSON portability.',
+      'Full-stack personal productivity, @dnd-kit Kanban, analytics, and calendar-scheduling web app with multi-schema Supabase RLS, zero-persistence Guest Mode, schema-scoped deletion, and Google Calendar 2-way sync.',
     tags: ['Next.js 15', 'React 19', 'Supabase RLS', '@dnd-kit', 'Google Calendar'],
     category: 'Tools',
     accent: '#2c99d6',
@@ -115,13 +115,58 @@ export const manualProjects: Project[] = [
     version: 'v3.0.0',
     status: 'Production',
     summary:
-      'Automated B2B agency prospecting and web-presence intelligence engine with Chrome TLS stealth routing, Free-First MX-verified contact waterfalls, 0–100 opportunity scoring, and real-time Supabase cloud dashboards.',
+      'Automated B2B prospecting engine with dual-key SerpApi EDF failover, 3x/day paced cron across US & 24 UK/Europe metros, adaptive niche discovery, and real-time Supabase cloud dashboards.',
     tags: ['Python 3.12', 'curl_cffi', 'Supabase Realtime', 'React 19', 'GitHub Actions'],
     category: 'Data',
     accent: '#6366f1',
     glyph: 'radar',
     repoUrl: 'https://github.com/kamal-hq/prospectiq',
     liveUrl: 'https://kamal-prospectiq.vercel.app/',
+  },
+  {
+    slug: 'rl-gridworld-qlearning',
+    code: 'R-01',
+    title: 'Grid World RL Studio',
+    version: 'v0.2.0',
+    status: 'Production',
+    summary:
+      'Modular tabular Reinforcement Learning suite (Q-Learning, SARSA, Double Q-Learning) for configurable 2D Grid Worlds with hazards, portals, and slip noise—paired with a live React + TypeScript browser lab.',
+    tags: ['Python 3.10+', 'NumPy', 'Q-Learning/SARSA', 'React 19', 'TypeScript'],
+    category: 'Intelligence',
+    accent: '#84cc16',
+    glyph: 'rl',
+    repoUrl: 'https://github.com/kamal-hq/rl-gridworld-qlearning',
+    liveUrl: 'https://rl-gridworld-qlearning.vercel.app/',
+  },
+  {
+    slug: 'booking-engine',
+    code: 'B-01',
+    title: 'Booking Engine',
+    version: 'v1.0.0',
+    status: 'Production',
+    summary:
+      'Config-driven zero-dependency Java 17 booking & scheduling engine (JDK HttpServer REST API, atomic JSON Store, Swing UI, CLI reports) paired with a dual-mode React 19 + TypeScript dashboard.',
+    tags: ['Java 17', 'JDK HttpServer', 'React 19', 'TypeScript', 'JSON Store'],
+    category: 'Infrastructure',
+    accent: '#14b8a6',
+    glyph: 'calendar',
+    repoUrl: 'https://github.com/kamal-hq/booking-engine',
+    liveUrl: 'https://kamal-booking-engine.vercel.app/',
+  },
+  {
+    slug: 'frontend-showcase',
+    code: 'F-01',
+    title: 'Front-End Showcase',
+    version: 'v1.0.0',
+    status: 'Production',
+    summary:
+      'React 19 + TypeScript portfolio gallery hosting 15 self-contained vanilla HTML/CSS/JS games, apps, and layouts with a responsive iframe live previewer, 9 study notes, and a Python case-sensitive link verifier.',
+    tags: ['React 19', 'TypeScript', 'Vite 8', 'Canvas 2D', 'Python CI'],
+    category: 'Tools',
+    accent: '#f97316',
+    glyph: 'showcase',
+    repoUrl: 'https://github.com/kamal-hq/frontend-showcase',
+    liveUrl: 'https://kamal-frontend-showcase.vercel.app/',
   },
   {
     slug: 'sec-13f-analyzer',
@@ -144,7 +189,7 @@ export const manualProjects: Project[] = [
     version: 'v0.1.0',
     status: 'Active',
     summary:
-      'Human-approved, one-click quarterly SEC 13F-HR update pipeline with deterministic fact grounding, R1–R9 offline validation rules, and PR review gates.',
+      'Human-approved, one-click quarterly SEC 13F-HR update pipeline with consecutive multi-period stock-split handling, deterministic fact grounding, R1–R9 offline validation, and PR review gates.',
     tags: ['Python 3.11+', 'Google GenAI', 'SEC EDGAR', 'SQLite', 'CI/CD'],
     category: 'Infrastructure',
     accent: '#7b61ff',

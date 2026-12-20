@@ -54,7 +54,7 @@ export const prospectIqDocs: ProjectDocumentation = {
               rows: [
                 ['Python Stealth Engine', 'engine/*.py, main.py', 'Python 3.12, curl_cffi, Pydantic v2, BeautifulSoup4, dnspython', '11 single-responsibility modules: discovery, pre-scrape dedup, 5-state audit, Free-First extraction, 0–100 scoring, dual persistence'],
                 ['Isolated Cloud DB', 'supabase/prospectiq_schema.sql', 'Supabase PostgreSQL + Owner-UUID RLS + Realtime', '7 tables in prospectiq.*, 3 atomic SECURITY DEFINER RPCs, row-locked quota counters, Realtime publication on leads & scrape_jobs'],
-                ['Auto-Scraper Worker', '.github/workflows/auto-scrape.yml', 'GitHub Actions (ubuntu-latest, Python 3.12)', 'Daily 08:00 UTC cron (top 2 target_queue rows) + UI-dispatched workflow_dispatch runs with serialized concurrency'],
+                ['Auto-Scraper Worker', '.github/workflows/auto-scrape.yml', 'GitHub Actions (ubuntu-latest, Python 3.12)', '3x/day auto-paced cron (0 0,8,16 * * *) with dual SerpApi keys + UI-dispatched workflow_dispatch (20 results/credit default)'],
                 ['Agency Command UI', 'web/src/', 'React 19, TypeScript, Vite 8, Tailwind CSS v4, Recharts', 'Command Center dashboard, Lead Explorer + slide-over CRM drawer, Auto-Scraper launcher, Quota Guard, Light/Dark theme, RFC-4180 CSV export'],
                 ['Dispatch Serverless API', 'web/api/scrape-trigger.ts', 'Vercel Node Serverless, @supabase/supabase-js', 'Verifies Owner Bearer JWT + OWNER_SUPABASE_USER_ID, inserts QUEUED job row, dispatches GitHub Actions via fine-grained PAT'],
               ],
@@ -72,7 +72,8 @@ export const prospectIqDocs: ProjectDocumentation = {
                 ['engine/config.py', 'Env vars, quota ceilings, 40+ aggregator domains, 35+ franchises, email blacklists, tracking params', 'Zero business logic or network I/O'],
                 ['engine/logger.py', 'Dual colored stdout + logs/app.log with mandatory SecretRedactingFilter & redact_url()', 'Formatting & secret scrubbing only'],
                 ['engine/stealth.py', 'Sole outbound HTTP gateway (curl_cffi Chrome124 TLS, dnspython CurlOpt.RESOLVE, log-normal delays)', 'No HTML parsing or DB calls'],
-                ['engine/tracker.py', 'Atomic monthly quota guard via prospectiq.check_and_increment_quota RPC (local JSON fallback)', 'No third-party API calls'],
+                ['engine/tracker.py', 'Atomic monthly RPCs (check_and_increment, refund_quota), 0-credit live account sync, EDF dual-key SerpApi pacing', 'No third-party scraping calls'],
+                ['engine/niches_bank.py', 'Curated Evergreen Niches Bank (9 local B2B verticals, 20 US metros + 24 UK & Europe metros)', 'Pure static market catalog'],
                 ['engine/discovery.py', 'SerpApi Google Maps (full metadata + start pagination) -> Brave fallback + Social-as-Website split', 'No website probing or scraping'],
                 ['engine/validator.py', 'URL canonicalization, 5-state probe, zero-extra-request Digital Health Audit + html_body handoff', 'No contact extraction or paid APIs'],
                 ['engine/extractor.py', 'JSON-LD -> DOM -> max 2 nav Contact subpages -> Hunter.io fallback + dnspython MX + DDG socials', 'No discovery or DB writes'],
@@ -122,7 +123,7 @@ export const prospectIqDocs: ProjectDocumentation = {
           blocks: [
             {
               type: 'paragraph',
-              text: 'discover_leads() queries Priority 1 SerpApi Google Maps (with start pagination offset to mine deep pages across runs) and falls back cleanly to Priority 2 Brave Search on quota exhaustion or HTTP 429. Every candidate passes through classify_candidate_url() to strip UTM/GMB tracking params, discard permanently closed businesses, flag 35+ national franchises, and split social-only links (e.g., m.facebook.com/plumb.masters/) into prefilled_socials while setting website_url = None:',
+              text: 'discover_leads() queries Priority 1 SerpApi Google Maps using dual-key Earliest-Renewal-First (EDF) failover (SERPAPI_API_KEY + SERPAPI_API_KEY_2, 500/mo combined: 450 auto-paced / 50 manual reserved) with adaptive start pagination, falling back cleanly to Priority 2 Brave Search (990/1,000 cron cap). Unbilled/cached/error responses automatically refund quota via refund_quota(). Every candidate passes through classify_candidate_url() to strip UTM/GMB tracking params, discard permanently closed businesses, flag 35+ national franchises, and split social-only links (e.g., m.facebook.com/plumb.masters/) into prefilled_socials while setting website_url = None:',
             },
             {
               type: 'code',
@@ -268,8 +269,8 @@ export const prospectIqDocs: ProjectDocumentation = {
                 ['leads', 'Table (Realtime)', '37-column agency prospect record with UNIQUE(business_name, city), UNIQUE(place_id), and partial unique index on lower(root_domain)'],
                 ['scrape_jobs', 'Table (Realtime)', 'Live execution ledger (QUEUED -> RUNNING -> COMPLETED/PARTIAL/FAILED) tracking inserted, updated, skipped_dup, emails, blocked, and GitHub Run URL'],
                 ['target_queue', 'Table', 'Automated cron target queue ordered by (enabled, priority ASC, last_scraped_at ASC NULLS FIRST) with next_page_offset cursor'],
-                ['api_quotas & exclusions', 'Tables', 'Monthly (month_key, provider) hard limits (SerpApi 250, Brave 1000, Hunter 50) + customizable DOMAIN/FRANCHISE/EMAIL_DOMAIN rules'],
-                ['upsert_lead / check_and_increment_quota / advance_target_cursor', 'Atomic RPCs', 'Owner-gated PL/pgSQL functions preserving CRM outreach_status & outreach_notes on re-enrichment, locking quota rows FOR UPDATE, and advancing cursors +20'],
+                ['api_quotas & exclusions', 'Tables', 'Monthly (month_key, provider) limits (SerpApi 500 dual-key / 450 cron, Brave 1000 / 990 cron, Hunter 50) + true renewal-day tracking + exclusions'],
+                ['upsert_lead / quota & cursor RPCs', 'Atomic RPCs', 'Owner-gated PL/pgSQL functions for CRM-preserving upserts, row-locked quota increment/decrement/sync, and adaptive target_queue yield & cursor advancement'],
               ],
             },
             {
@@ -300,7 +301,7 @@ export const prospectIqDocs: ProjectDocumentation = {
       readTime: '8 MIN READ',
       title: 'ProspectIQ',
       subtitle: 'React 19 Realtime Dashboard, Vercel Dispatch API & CLI Flags',
-      lead: 'Reference for the Vercel React 19 SPA under web/, the /api/scrape-trigger GitHub Actions dispatcher, daily cron automation, CLI flags, and 25 automated tests.',
+      lead: 'Reference for the Vercel React 19 SPA under web/, hardened /api/scrape-trigger dispatch, dual-key 3x/day cron, CLI flags, and 4 offline test suites.',
       badge: 'CLI + CI',
       sections: [
         {
@@ -309,7 +310,7 @@ export const prospectIqDocs: ProjectDocumentation = {
           blocks: [
             {
               type: 'paragraph',
-              text: 'The web/ workspace (React 19 + TypeScript + Vite 8 + Tailwind CSS v4 + Recharts) renders 4 core views—Command Center, Lead Explorer with a 520px slide-over CRM Intelligence Drawer and RFC-4180 CSV exporter, Auto-Scraper & Target Queue, and Quota Guard & Settings—supporting Light default and Dark themes. Once the Owner signs in, web/src/lib/prospectiqApi.ts opens Supabase Realtime postgres_changes subscriptions on prospectiq.leads and prospectiq.scrape_jobs so newly scraped leads stream directly into the UI.',
+              text: 'The web/ workspace (React 19 + TypeScript + Vite 8 + Tailwind CSS v4 + Recharts) renders 4 core views—Command Center (with live dynamic KPI telemetry badges), Lead Explorer (520px CRM drawer, URL safety validator urlSafety.ts, formula-safe RFC-4180 CSV export), Auto-Scraper & Target Queue (Evergreen Niche Picker, yield health badges, pre-flight duplicate guard), and Quota Guard & Settings (dual-key SerpApi balances & true renewal dates). Self-hosted DM Sans & JetBrains Mono fonts, externalized theme-init, CSP-Report-Only headers (web/vercel.json), and /auth/callback password recovery hardening are wired end-to-end. Once authenticated, web/src/lib/prospectiqApi.ts opens Supabase Realtime postgres_changes subscriptions on prospectiq.leads and prospectiq.scrape_jobs.',
             },
             {
               type: 'code',
@@ -329,17 +330,17 @@ export const prospectIqDocs: ProjectDocumentation = {
               rows: [
                 ['--live', 'False (Mock)', 'Enables SerpApi Google Maps -> Brave Search live discovery (omitting runs offline 5-lead mock test)'],
                 ['--cities / --niches', '10 US metros / 10 trades', 'Accepts CLI tokens, JSON arrays, or pipe/semicolon lists safely preserving commas like "Houston, TX"'],
-                ['--max-results', '10', 'Maximum candidates evaluated per city × niche query'],
-                ['--start', '0', 'Google Maps pagination offset (0, 20, 40...) to mine fresh listings beyond page 1'],
-                ['--queue / --queue-limit', 'False / 2', 'Pulls top N enabled rows from prospectiq.target_queue and advances next_page_offset (+20)'],
+                ['--max-results', '20 (CI) / 10 (CLI)', 'Maximum candidates evaluated per city × niche query'],
+                ['--start', 'auto / 0', 'Adaptive target_queue cursor lookup (or explicit 0, 20, 40... Google Maps offset)'],
+                ['--queue / --auto-pace', 'False', 'Pulls enabled rows from prospectiq.target_queue with daily budget pacing, --auto-replenish, and --runs-per-day 3 (cron 0 0,8,16 * * *)'],
                 ['--job-id / --trigger-source', 'None / CLI', 'Attaches live progress updates to a pre-created scrape_jobs UUID (CLI | CRON | MANUAL_UI)'],
               ],
             },
             {
               type: 'code',
               language: 'bash',
-              filename: 'Local Engine, Test Suite (25 Tests) & Web Build Commands',
-              code: `# 1. Python stealth engine setup & safe offline mock verification (0 API credits)\npython -m venv .venv && .venv\\Scripts\\activate\npip install -r requirements.txt\npython main.py\n\n# 2. Targeted live discovery or cloud cron queue run\npython main.py --live --cities "Houston, TX" "Austin, TX" --niches "Plumbing" "HVAC" --max-results 10\npython main.py --live --queue --queue-limit 2 --trigger-source CRON\n\n# 3. Run Phase 1 (engine anti-garbage) & Phase 2 (cloud/SQL/CI audit) unit tests (25 tests)\npython -m unittest discover -s tests -v\n\n# 4. Typecheck & build Vercel React 19 dashboard (web/)\npnpm --dir web install && pnpm --dir web exec tsc --noEmit && pnpm --dir web run build`,
+              filename: 'Local Engine, 4 Offline Test Suites & Web Build Commands',
+              code: `# 1. Python stealth engine setup & safe offline mock verification (0 API credits)\npython -m venv .venv && .venv\\Scripts\\activate\npip install -r requirements.txt\npython main.py\n\n# 2. Targeted live discovery or auto-paced 3x/day cron queue run\npython main.py --live --cities "Houston, TX" "London, UK" --niches "Plumbing" "HVAC" --max-results 20\npython main.py --live --queue --auto-pace --auto-replenish --runs-per-day 3 --trigger-source CRON\n\n# 3. Run all 4 offline unit test suites (phase1, phase2, adaptive_discovery, quota_and_dual_serp)\npython -m unittest discover -s tests -v\n\n# 4. Typecheck & build Vercel React 19 dashboard (web/)\npnpm --dir web install && pnpm --dir web exec tsc --noEmit && pnpm --dir web run build`,
             },
           ],
         },

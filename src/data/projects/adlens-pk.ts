@@ -33,8 +33,8 @@ export const adlensPkDocs: ProjectDocumentation = {
               items: [
                 {
                   num: '01',
-                  title: '8-Hour Scheduled Ingestion',
-                  body: 'GitHub Actions (.github/workflows/ingest.yml) runs headless Playwright Chromium at 01:00, 09:00, and 17:00 UTC to keep Supabase warm and accumulate longitudinal snapshots.',
+                  title: '8-Hour Off-Peak Rotation (112 Seeds)',
+                  body: 'GitHub Actions (.github/workflows/ingest.yml) runs headless Playwright Chromium at 02:23, 10:23, and 18:23 UTC (cron 23 2,10,18 * * *), rotating across 112 Pakistani search seeds (14 per canonical industry) with a 5 MB GraphQL response cap and contents: read CI permissions.',
                 },
                 {
                   num: '02',
@@ -43,8 +43,8 @@ export const adlensPkDocs: ProjectDocumentation = {
                 },
                 {
                   num: '03',
-                  title: 'Evidence-Grounded Serverless API',
-                  body: 'Six Vercel TypeScript serverless endpoints (/api/*) serve live KPIs, PKR price percentiles, statistical_v1 copy grading, and 6h-cached Gemini 2.5 Flash playbooks.',
+                  title: 'Hardened Auth & Budgeted API',
+                  body: 'Seven Vercel TypeScript endpoints (/api/*) serve live KPIs via v_daily_volume (paginating past Supabase\'s 1,000-row cap), single-owner HttpOnly cookie auth, WhatsApp/phone masking, and fail-closed daily Gemini 2.5 Flash budgets.',
                 },
               ],
             },
@@ -55,7 +55,7 @@ export const adlensPkDocs: ProjectDocumentation = {
                 ['Scheduler', '.github/workflows/ingest.yml', 'GitHub Actions (ubuntu-latest, Python 3.12)', 'Runs 3x daily cron + manual workflow_dispatch across 8 canonical Pakistani industries'],
                 ['Ingestion Pipeline', 'pipeline/', 'Playwright, Pydantic v2, requests', 'Meta GraphQL interception, PK relevance gate, NFKC commercial extraction, PostgREST upserts'],
                 ['Longitudinal DB', 'supabase/migrations/', 'Supabase PostgreSQL + pg_trgm + RLS', '6 normalized tables, trigram GIN search indexes, brand rollup RPC, and 3 KPI views'],
-                ['Web & Serverless', 'web/src/, web/api/', 'React 19, Vite 6, Tailwind v4, @vercel/node, @google/genai', '6-page editorial intelligence terminal + 6 serverless API endpoints + Gemini 2.5 Flash'],
+                ['Web & Serverless', 'web/src/, web/api/', 'React 19, Vite 6, Tailwind v4, @vercel/node, @google/genai', '6-page editorial terminal + 7 serverless API endpoints + owner cookie auth + LegalPages + Gemini 2.5 Flash'],
               ],
             },
           ],
@@ -271,8 +271,8 @@ export const adlensPkDocs: ProjectDocumentation = {
       readTime: '8 MIN READ',
       title: 'AdLens PK',
       subtitle: 'Vercel Serverless Endpoints, Copy Grader & GitHub Actions',
-      lead: 'Complete reference for the 6 Vercel TypeScript API routes under web/api/, the statistical_v1 copy grader, Gemini 2.5 Flash playbook caching, and CLI ingestion commands.',
-      badge: '6 APIs',
+      lead: 'Complete reference for the 7 Vercel TypeScript API routes under web/api/, single-owner cookie auth, fail-closed Gemini budgets, privacy masking, and offline mocked tests.',
+      badge: '7 APIs',
       sections: [
         {
           id: 'vercel-endpoints',
@@ -282,13 +282,18 @@ export const adlensPkDocs: ProjectDocumentation = {
               type: 'table',
               columns: ['ENDPOINT', 'METHOD', 'PURPOSE & KEY LOGIC'],
               rows: [
-                ['/api/pulse', 'GET', 'Market KPIs (total/active ads, COD %, WhatsApp %, 30d+ survivor rate), 7D/30D/90D snapshot timeseries, top 5 scaling brands, industry/hook/language splits'],
-                ['/api/ads', 'GET', 'Multi-facet searchable ad explorer (industry, active, 30d+ survivors, COD, WhatsApp, free delivery, language, media format) + detail drawer'],
-                ['/api/patterns', 'GET / POST', 'GET: COD lift, WhatsApp vs Website survival, whitespace hooks, 6-band PKR distribution (<500 to 15k+). POST: Interactive PKR Price Positioning Checker (±20% competitor band)'],
-                ['/api/brands', 'GET', 'Tracked Pakistani advertiser directory + brand detail creative gallery and commercial signal rollups'],
-                ['/api/lab', 'POST', 'action=grade: statistical_v1 ad copy grader benchmarked against live category survivors. action=brief: Gemini 2.5 Flash tactical playbook cached 6h in public.ai_briefs'],
+                ['/api/auth', 'GET / POST', 'Single-owner HttpOnly cookie login/logout (OWNER_PASSWORD + SESSION_SECRET), same-origin CSRF check, and 15-min IP lockout on failed attempts'],
+                ['/api/pulse', 'GET', 'Market KPIs, 7D/30D/90D volume via v_daily_volume (paginates past 1,000-row Supabase cap), top 5 scaling brands, industry/hook/language splits'],
+                ['/api/ads', 'GET', 'Multi-facet ad explorer (public preview capped vs. full owner pagination) with scraped WhatsApp/phone masking in responses & drawer'],
+                ['/api/patterns', 'GET / POST', 'GET: COD lift, WhatsApp vs Website survival, whitespace hooks, 6-band PKR distribution. POST: Interactive PKR Price Positioning Checker (negative-price validated)'],
+                ['/api/brands', 'GET', 'Tracked Pakistani advertiser directory (preview-limited for guests, full for owner) + brand detail creative gallery'],
+                ['/api/lab', 'POST', 'action=grade: statistical_v1 copy grader. action=brief: Gemini 2.5 Flash playbook (6h cached; 40 calls/day global budget resetting 00:00 UTC / 05:00 PKT, 5/15m per IP, BUDGET_ENFORCED=1 fail-closed; custom briefs owner-gated)'],
                 ['/api/pipeline', 'GET', 'Live audit of scheduled GitHub Actions scrape_runs, acceptance ratios, and Quality Gate rejection breakdown'],
               ],
+            },
+            {
+              type: 'paragraph',
+              text: 'Additional production hardening includes self-hosted fonts, CSP-Report-Only headers in web/vercel.json, PostgREST query escaping and sanitized errors in web/api/_lib/validation.ts, Privacy Policy / Terms of Service pages (LegalPages.tsx) clarifying Meta non-affiliation, and an offline mocked API test suite under web/tests/api.test.ts.',
             },
           ],
         },

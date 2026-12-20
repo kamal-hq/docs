@@ -1,9 +1,12 @@
 import { projects, type Project } from './projects'
 import { adlensPkDocs } from './projects/adlens-pk'
 import { ascendAiDocs } from './projects/ascend-ai'
+import { bookingEngineDocs } from './projects/booking-engine'
 import { cadenceDocs } from './projects/cadence'
 import { deskConvertDocs } from './projects/deskconvert'
+import { frontendShowcaseDocs } from './projects/frontend-showcase'
 import { prospectIqDocs } from './projects/prospectiq'
+import { rlGridworldDocs } from './projects/rl-gridworld-qlearning'
 import { sec13fAnalyzerDocs } from './projects/sec-13f-analyzer'
 import { sec13fAutopilotDocs } from './projects/sec-13f-autopilot'
 import { typeSimulatorDocs } from './projects/typesimulator'
@@ -50,6 +53,9 @@ const projectDocsRegistry: Record<string, ProjectDocumentation> = {
   typesimulator: typeSimulatorDocs,
   cadence: cadenceDocs,
   prospectiq: prospectIqDocs,
+  'rl-gridworld-qlearning': rlGridworldDocs,
+  'booking-engine': bookingEngineDocs,
+  'frontend-showcase': frontendShowcaseDocs,
   'sec-13f-analyzer': sec13fAnalyzerDocs,
   'sec-13f-autopilot': sec13fAutopilotDocs,
 }

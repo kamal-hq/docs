@@ -47,10 +47,10 @@ export const ascendAiDocs: ProjectDocumentation = {
               columns: ['SUBSYSTEM', 'DIRECTORY / FILES', 'RUNTIME STACK', 'CORE RESPONSIBILITY'],
               rows: [
                 ['Frontend Studio', 'frontend/src/', 'Vite 8, React 19, TypeScript, Tailwind v4', 'Workspace UI, SSE consumers, localStorage snapshot sync, cold-start warmup modal'],
-                ['API Gateway', 'api/main.py, api/routes/, api/sse.py', 'FastAPI, sse-starlette, pdfplumber, python-docx', 'REST job lifecycle, PDF text extraction, SSE event streams, .docx export'],
+                ['API Gateway', 'api/main.py, api/routes/, api/sse.py', 'FastAPI, sse-starlette, pdfplumber, python-docx', 'REST job lifecycle, /grants catalog, owner /faculty-bank, PDF extraction, SSE streams, .docx export'],
                 ['Queue & Workers', 'worker/queue.py, eager.py, capabilities.py', 'Redis 5+, RQ (rq.SimpleWorker), threading', 'Queue dispatch with automatic zero-config daemon thread fallback'],
-                ['Hybrid AI Agents', 'agents/, agents/common/cache.py', 'Groq HTTP API, Pydantic v2, DuckDuckGo, ArXiv', 'Structured JSON completions + 7-day SQLite search/scrape cache (data/cache.db)'],
-                ['Storage & Ranker', 'data/db.py, agents/rag_matcher.py', 'SQLite WAL (ascend.db), BM25 JSON ranker', 'Multi-revision thread storage and <5ms ranking across 371 curated scholarships'],
+                ['Hybrid AI Agents', 'agents/, agents/scoring.py, faculty_bank.py', 'Groq HTTP API, Pydantic v2, OpenAlex/ORCID, DuckDuckGo, ArXiv', 'Fact-only ProfileSignals + Rubric v2 scoring, scholarship-targeted SOPs, 7-day SQLite cache (data/cache.db)'],
+                ['Storage & Rankers', 'data/db.py, rag_matcher.py, grants_matcher.py', 'SQLite WAL (ascend.db), BM25 JSON rankers', '371 scholarships, 518 curated startup grants (data/startup_grants.json), and owner Faculty Bank'],
               ],
             },
           ],
@@ -241,6 +241,48 @@ export const ascendAiDocs: ProjectDocumentation = {
             },
           ],
         },
+        {
+          id: 'rubric-v2-grants-faculty',
+          title: 'Track-Aware Rubric v2, 518 Startup Grants & Owner Faculty Bank',
+          blocks: [
+            {
+              type: 'paragraph',
+              text: 'Profile strength scores (0–100) are computed deterministically in agents/scoring.py via RUBRIC_CONFIG (RUBRIC_VERSION = "v2") with zero LLM calls, zero I/O, and zero mutable global state. The LLM extracts verifiable facts into ProfileSignals (leaving unstated items null), and 7 factors are weighted by track (research, taught_professional, or unspecified blended weights). Unstated factors score 0 and render transparently in OverviewView.tsx.',
+            },
+            {
+              type: 'callout',
+              variant: 'note',
+              title: 'SCORING CALIBRATION DISCLAIMER',
+              text: 'Rubric weights, strength bands (Strong 80+, Competitive 65+, Developing 50+, Needs Focus <50), and thresholds in RUBRIC_CONFIG are engineering judgment calls—not empirically validated or statistically calibrated against real admissions or scholarship outcomes.',
+            },
+            {
+              type: 'table',
+              columns: ['TRACK PROFILE', 'GPA', 'RESEARCH', 'EXPERIENCE', 'TECHNICAL', 'LEADERSHIP', 'TESTS', 'TARGET FIT'],
+              rows: [
+                ['research', '26', '22', '14', '10', '10', '10', '8'],
+                ['taught_professional', '26', '8', '24', '14', '12', '8', '8'],
+                ['unspecified (blended)', '26', '15', '19', '12', '11', '9', '8'],
+              ],
+            },
+            {
+              type: 'list',
+              items: [
+                {
+                  title: '518 Startup Grants Catalog (agents/grants_matcher.py, scripts/import_grants.py)',
+                  detail: 'Loads data/startup_grants.json (518 master Excel grants) merged with runtime SQLite grant_bank records; supports profile-ranked search, category filtering, and owner-gated JSON import/export.',
+                },
+                {
+                  title: 'Owner Faculty Bank (agents/faculty_bank.py, FacultyBankModal.tsx)',
+                  detail: 'Discovers aligned professors via OpenAlex and ORCID with optional email enrichment behind X-Admin-Token (api/admin.py), rate-limited per hour.',
+                },
+                {
+                  title: 'Security Hardening & Scholarship-Targeted SOPs',
+                  detail: 'Tightened CORS (allow_credentials=False, X-Admin-Token allowed), api/rate_limit.py + Groq daily circuit breaker, SSRF scraper guards, validated X-Client-Id on all job/SSE routes, HTTP security headers + Cache-Control: no-store, scholarship target selector for SOP drafting, and NotificationCenter deadline alerts.',
+                },
+              ],
+            },
+          ],
+        },
       ],
     },
     {
@@ -314,6 +356,10 @@ export const ascendAiDocs: ProjectDocumentation = {
                 ['POST /jobs/restore', 'JobsRestoreRequest (up to 30 snapshots)', 'Restore summary JSON', 'Restores browser localStorage job snapshots back into SQLite after container sleep'],
                 ['GET /jobs/{job_id}/stream', '?client_id=...', 'text/event-stream', 'Streams result, status, and done SSE frames for Phase 1 eager slices'],
                 ['GET /jobs/{job_id}/capabilities/{cap}/stream', '?client_id=...', 'text/event-stream', 'Streams capability_status, result, error, and done SSE frames'],
+                ['GET /grants', '?job_id, category, search, limit', 'Catalog JSON', 'Lists or profile-ranks 518 curated startup grants & incubators'],
+                ['POST /grants/import & GET /grants/export', 'X-Admin-Token', 'JSON / Attachment', 'Owner-only grant_bank upsert and merged catalog JSON export'],
+                ['POST /faculty-bank/verify & /discover', 'X-Admin-Token', 'Faculty JSON', 'Owner-only passcode check and OpenAlex/ORCID professor discovery'],
+                ['GET /faculty-bank', 'X-Admin-Token, ?search, country', 'Faculty List JSON', 'Owner-only search over accumulated scholar contact bank'],
               ],
             },
           ],

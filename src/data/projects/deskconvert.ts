@@ -2,7 +2,7 @@ import type { ProjectDocumentation } from '../docs'
 
 export const deskConvertDocs: ProjectDocumentation = {
   slug: 'deskconvert',
-  updatedLabel: 'RELEASE v2.0.0',
+  updatedLabel: 'RELEASE v2.0.1',
   pages: [
     {
       id: 'introduction',
@@ -11,7 +11,7 @@ export const deskConvertDocs: ProjectDocumentation = {
       categoryLabel: 'GETTING STARTED',
       readTime: '7 MIN READ',
       title: 'DeskConvert',
-      subtitle: 'Dual-Platform Web WASM & Native Desktop Architecture (v2.0)',
+      subtitle: 'Dual-Platform Web WASM & Native Desktop Architecture (v2.0.1)',
       lead: 'DeskConvert is a privacy-first local PDF and image conversion studio that runs identically in the browser on Vercel using WebAssembly and on Windows as a standalone WebView2 desktop application.',
       sections: [
         {
@@ -217,7 +217,7 @@ export const deskConvertDocs: ProjectDocumentation = {
           blocks: [
             {
               type: 'paragraph',
-              text: 'ExportEngine.safe_output_path() and batch_output_paths() guarantee that neither source files nor previously exported outputs are ever overwritten on disk, incrementing _converted_01, _converted_02 suffixes and tracking in-flight batch paths:',
+              text: 'ExportEngine.safe_output_path() and batch_output_paths() guarantee that neither source files nor previously exported outputs are ever overwritten on disk, incrementing _converted_01, _converted_02 suffixes and tracking in-flight batch paths. v2.0.1 also hardens the native shell against WinForms UI-thread startup deadlocks (desktop/app.py, desktop/bridge.py), enforces isolated JS bridge calls and path validation, adds decompression-bomb / PDF page / memory caps in utils/validators.py, and fixes multi-file drag-and-drop via src/utils/dropFiles.ts:',
             },
             {
               type: 'code',
@@ -299,27 +299,35 @@ export const deskConvertDocs: ProjectDocumentation = {
       title: 'DeskConvert',
       subtitle: 'Local Build, Test Suites & Inno Setup Packaging',
       lead: 'Reference commands for building the Vercel web bundle (dist_web/), running Vitest and Pytest suites, and compiling DeskConvert_Setup.exe.',
-      badge: 'v2.0',
+      badge: 'v2.0.1',
       sections: [
         {
           id: 'build-matrix',
-          title: 'Development, test & installer commands',
+          title: 'Development, test & gated installer commands',
           blocks: [
             {
               type: 'code',
               language: 'powershell',
-              filename: 'Web & Desktop Build Commands',
-              code: `# 1. Web Studio (Vercel target -> outputs to dist_web/)\nnpm install\nnpm run typecheck      # tsc --noEmit\nnpm run test           # vitest run\nnpm run build          # tsc --noEmit && vite build\n\n# 2. Windows Native Desktop Studio\npython -m pip install -r requirements.txt\npython main.py         # Launches pywebview Edge WebView2 shell\npython -m pytest tests/test_core.py -v\n\n# 3. Compile Standalone Windows Installer (.exe)\nnpm run build\npyinstaller DeskConvert.spec --noconfirm\niscc DeskConvert.iss   # -> installer_output/DeskConvert_Setup.exe`,
+              filename: 'Web, Desktop & Gated Release Commands',
+              code: `# 1. Web Studio (Vercel target -> outputs to dist_web/)\nnpm install\nnpm run typecheck      # tsc --noEmit\nnpm run test           # vitest run (vitest 5.1.2, 0 audit vulns)\nnpm run build          # tsc --noEmit && vite build\n\n# 2. Windows Native Desktop Studio (Pillow 13.0.0, PyMuPDF 1.28.2)\npython -m pip install -r desktop/requirements.txt\npython desktop/main.py # Launches deadlock-free Edge WebView2 shell\npython -m pytest tests/test_core.py tests/test_bridge.py tests/test_regression.py -v\n\n# 3. Single-command gated Windows Installer (.exe) pipeline\npython desktop/build_release.py\n# Steps: npm run build -> verify_installer_assets.py (SHA-256) -> PyInstaller ->\n#        smoke_test_frozen.py (20s IsHungAppWindow + HTTP gate) -> iscc DeskConvert.iss`,
             },
             {
               type: 'table',
               columns: ['ARTIFACT / FILE', 'LOCATION', 'PURPOSE'],
               rows: [
-                ['Web Production Bundle', 'dist_web/', 'Static Vite output deployed by Vercel via vercel.json (isolated from PyInstaller dist/)'],
-                ['PyInstaller Spec', 'DeskConvert.spec', 'Packages Python interpreter, pywebview, PyMuPDF, Pillow, and dist_web/ assets'],
-                ['Inno Setup Script', 'DeskConvert.iss', 'Bundles PyInstaller output + Poppler + Tesseract into installer_output/DeskConvert_Setup.exe'],
+                ['Web Production Bundle', 'dist_web/', 'Static Vite output deployed by Vercel via vercel.json (anchored .vercelignore + Report-Only CSP)'],
+                ['Release Verification', 'desktop/build_release.py, verify_installer_assets.py, smoke_test_frozen.py', 'Verifies pinned SHA-256 hashes for Tesseract/Poppler and runs a 20s IsHungAppWindow + localhost HTTP smoke gate'],
+                ['PyInstaller & Inno Setup', 'DeskConvert.spec, DeskConvert.iss', 'Packages Python, WebView2, Poppler, and Tesseract into installer_output/DeskConvert_Setup.exe (enforces SHA-256 + smoke gate)'],
+                ['Dual Licensing & Privacy', 'LICENSE, LICENSE-DESKTOP-AGPL-3.0.txt, THIRD_PARTY_NOTICES.md', 'MIT license for Web/source; GNU AGPL-3.0 for Windows binary bundle; self-hosted Fontsource fonts & pinned Web OCR CDN'],
+                ['Regression Test Suites', 'src/engines/regression.test.ts, src/utils/dropFiles.test.ts, tests/test_regression.py', 'Web/desktop security, decompression caps, pinned OCR CDN, multi-file drop, and startup deadlock coverage'],
                 ['User Settings & History', '%APPDATA%/DeskConvert/', 'Persists default output folder, watermark/metadata preferences, and 10-item recent file history'],
               ],
+            },
+            {
+              type: 'callout',
+              variant: 'note',
+              title: 'SMARTSCREEN & SHA-256 CHECKSUM',
+              text: 'Because DeskConvert_Setup.exe is distributed without an EV code-signing certificate, verify its integrity against the official GitHub Release hash using Get-FileHash .\\DeskConvert_Setup.exe -Algorithm SHA256 before bypassing Windows SmartScreen.',
             },
           ],
         },

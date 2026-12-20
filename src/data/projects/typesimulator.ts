@@ -2,7 +2,7 @@ import type { ProjectDocumentation } from '../docs'
 
 export const typeSimulatorDocs: ProjectDocumentation = {
   slug: 'typesimulator',
-  updatedLabel: 'RELEASE v2.0.0',
+  updatedLabel: 'RELEASE v2.0.2',
   pages: [
     {
       id: 'introduction',
@@ -22,7 +22,7 @@ export const typeSimulatorDocs: ProjectDocumentation = {
               type: 'callout',
               variant: 'note',
               title: 'LIVE WEB SANDBOX',
-              text: 'Try biomechanical cadence, QWERTY typo simulation, and text sanitization live in the browser at https://typesimulator-frontend.vercel.app/ (or download the standalone Windows installer TypeSimulator-Setup-v2.0.0.exe).',
+              text: 'Try biomechanical cadence, QWERTY typo simulation, and text sanitization live in the browser at https://typesimulator-frontend.vercel.app/ (or download the standalone Windows installer TypeSimulator-Setup-v2.0.2.exe).',
             },
             {
               type: 'paragraph',
@@ -79,7 +79,7 @@ export const typeSimulatorDocs: ProjectDocumentation = {
           blocks: [
             {
               type: 'paragraph',
-              text: 'TypingEngine implements a strict finite-state machine (IDLE -> COUNTDOWN -> TYPING <-> PAUSED -> COMPLETED | ABORTED) protected by threading.RLock. Every state transition that stops or restarts typing increments a monotonic self._run_token and signals self._interrupt_event.set(). Because the worker thread waits exclusively via interrupt.wait(delay) instead of time.sleep(), pausing or pressing Ctrl+Shift+Esc interrupts mid-character with zero latency:',
+              text: 'TypingEngine implements a strict finite-state machine (IDLE -> COUNTDOWN -> TYPING <-> PAUSED -> COMPLETED | ABORTED) protected by threading.RLock. Every state transition that stops or restarts typing increments a monotonic self._run_token and signals self._interrupt_event.set(). Because the worker thread waits exclusively via interrupt.wait(delay) instead of time.sleep(), pausing or pressing Ctrl+Shift+Esc interrupts mid-character with zero latency. In v2.0.2, engine locks are released before snapshot emission and blocking NavigationStarting / hotkey calls are offloaded to avoid UI-thread deadlocks:',
             },
             {
               type: 'code',
@@ -235,7 +235,7 @@ export const typeSimulatorDocs: ProjectDocumentation = {
           blocks: [
             {
               type: 'paragraph',
-              text: 'DesktopBridge is exposed directly to the React frontend as window.pywebview.api. Commands flow JS -> Python via RPC methods (start, pause, resume, abort, update_config, set_compact_hud), while live engine snapshots push Python -> JS via window.evaluate_js() invoking window.__typeSimulatorOnEvent(payload). Toggling Compact HUD resizes the native window cleanly between STUDIO_SIZE = (1220, 800) and a floating always-on-top HUD_SIZE = (580, 96) telemetry pill:',
+              text: 'DesktopBridge is exposed directly to the React frontend as window.pywebview.api with strict origin isolation and Desktop CSP headers. v2.0.1 adds native Windows dark title bar chrome, app icon wiring, and a full-bleed Studio layout. Commands flow JS -> Python via RPC methods (start, pause, resume, abort, update_config, set_compact_hud), while live engine snapshots push Python -> JS via window.evaluate_js() invoking window.__typeSimulatorOnEvent(payload). Toggling Compact HUD resizes the native window cleanly between STUDIO_SIZE = (1220, 800) and a floating always-on-top HUD_SIZE = (580, 96) telemetry pill:',
             },
             {
               type: 'code',
@@ -265,29 +265,28 @@ export const typeSimulatorDocs: ProjectDocumentation = {
       readTime: '6 MIN READ',
       title: 'TypeSimulator',
       subtitle: 'Automated Pytest Suites, Web Build & Inno Setup Packaging',
-      lead: 'Reference commands for running the 6 backend test suites, deploying the Vercel web sandbox, and compiling TypeSimulator-Setup-v2.0.0.exe.',
-      badge: 'v2.0',
+      lead: 'Reference commands for running the 8 backend test suites, deploying the Vercel web sandbox (with self-hosted fonts & Report-Only CSP), and compiling TypeSimulator-Setup-v2.0.2.exe.',
+      badge: 'v2.0.2',
       sections: [
         {
           id: 'dev-and-release',
-          title: 'Testing, development & standalone installer pipeline',
+          title: 'Testing, development & smoke-gated installer pipeline',
           blocks: [
             {
               type: 'code',
               language: 'powershell',
               filename: 'Development, Test & Release Commands',
-              code: `# 1. Backend tests (6 offline suites: FSM, cadence, sanitizer, hotkeys, bridge, storage)\npython -m venv venv\n.\\venv\\Scripts\\Activate.ps1\npip install -r requirements.txt pytest\npytest\n\n# 2. Frontend Web Sandbox (Vercel target -> frontend/dist/)\ncd frontend && npm install && npm run build:web\n\n# 3. Native Desktop Mode (PyWebView + Python Engine v2)\ncd frontend && npm run build:desktop && cd ..\npython -m backend.desktop_app\n\n# 4. Build Standalone Windows Setup Wizard (.exe)\n.\\installer\\build.ps1  # -> installer/output/TypeSimulator-Setup-v2.0.0.exe`,
+              code: `# 1. Backend tests (8 offline suites: FSM, cadence, sanitizer, hotkeys, bridge, storage, security, e2e)\npython -m venv venv\n.\\venv\\Scripts\\Activate.ps1\npip install -r requirements.txt pytest\npytest\n\n# 2. Frontend Web Sandbox (Vercel target -> frontend/dist/)\ncd frontend && npm install && npm run build:web\n\n# 3. Native Desktop Mode (PyWebView + Python Engine v2)\ncd frontend && npm run build:desktop && cd ..\npython -m backend.desktop_app\n\n# 4. Build Standalone Windows Setup Wizard (.exe) with 20s smoke gate\n.\\installer\\build.ps1  # -> smoke_test.ps1 -> installer/output/TypeSimulator-Setup-v2.0.2.exe`,
             },
             {
               type: 'table',
               columns: ['TEST SUITE / ARTIFACT', 'PATH', 'COVERAGE'],
               rows: [
-                ['FSM Engine Tests', 'tests/test_engine_fsm.py', 'State transitions, zero-latency abort, cursor preservation, Focus Guard auto-pause'],
-                ['Cadence Tests', 'tests/test_cadence.py', 'WPM anchoring, log-normal bounds, punctuation multipliers, QWERTY typo case matching'],
-                ['Sanitizer Tests', 'tests/test_sanitizer.py', 'Smart quotes, dashes, zero-width stripping, Markdown removal, tab policies'],
-                ['Hotkeys & Bridge Tests', 'tests/test_hotkeys.py, test_bridge.py', 'Combo normalization, duplicate rejection, IPC snapshot push, HUD window state'],
-                ['Atomic Storage Tests', 'tests/test_storage.py', 'Atomic .tmp -> os.replace writes, seed snippets, corrupt JSON recovery'],
-                ['Windows Installer', 'installer/build.ps1, typesimulator.spec, setup.iss', 'Generates icon.ico, builds desktop Vite bundle, runs PyInstaller + Inno Setup 6'],
+                ['Core Engine Suites', 'tests/test_engine_fsm.py, test_cadence.py, test_sanitizer.py', 'State transitions, zero-latency abort, log-normal bounds, QWERTY typos, artifact normalization'],
+                ['IPC, Hotkeys & Storage', 'tests/test_hotkeys.py, test_bridge.py, test_storage.py', 'Combo normalization, snapshot push, HUD resizing, atomic .tmp -> os.replace writes'],
+                ['Security & E2E Suites', 'tests/test_security.py, test_regression_e2e.py', 'IPC origin isolation, Desktop CSP, keystroke privacy, dark chrome, non-blocking hotkey dispatch'],
+                ['Compliance & CI', 'LegalPage.tsx, LICENSES/, .github/workflows/ci.yml, dependabot.yml', 'Privacy Policy, Terms, Clear All Data UI, LGPL-3.0/GPL-3.0 notices, SHA-pinned CI actions & Dependabot'],
+                ['Smoke-Gated Installer', 'installer/build.ps1, smoke_test.ps1, typesimulator.spec, setup.iss', '20s frozen-build smoke gate before Inno Setup compiles TypeSimulator-Setup-v2.0.2.exe (verify via Get-FileHash SHA256)'],
               ],
             },
           ],

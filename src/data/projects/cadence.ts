@@ -22,7 +22,7 @@ export const cadenceDocs: ProjectDocumentation = {
               type: 'callout',
               variant: 'note',
               title: 'LIVE DEPLOYMENT',
-              text: 'Production app live on Vercel at https://kamal-cadence.vercel.app/ — supporting Email/Password, Google OAuth, and GitHub OAuth sign-in, live Google Calendar 2-way sync, and zero-config Local Preview Mode when Supabase credentials are absent.',
+              text: 'Production app live on Vercel at https://kamal-cadence.vercel.app/ — supporting Email/Password, Google OAuth, and GitHub OAuth sign-in, live Google Calendar 2-way sync, zero-persistence Guest Mode, and schema-scoped account data deletion.',
             },
             {
               type: 'paragraph',
@@ -43,8 +43,8 @@ export const cadenceDocs: ProjectDocumentation = {
                 },
                 {
                   num: '03',
-                  title: 'Dual-Mode Resilience & Portability',
-                  body: 'Runs in authenticated Supabase cloud mode or browser-persisted Local Preview Mode (localStorage), backed by versioned Zod-validated JSON Backup Export/Import and .ics feeds.',
+                  title: 'Guest Mode & Data Portability',
+                  body: 'Zero-persistence Guest Mode (cadence_guest cookie) lets visitors explore safely without Supabase auth, backed by Zod-validated JSON Backup Export/Import, .ics feeds, and schema-scoped deletion.',
                 },
               ],
             },
@@ -286,11 +286,28 @@ export const cadenceDocs: ProjectDocumentation = {
         },
         {
           id: 'middleware-guards',
-          title: 'Session refresh & protected route middleware (src/lib/supabase/middleware.ts)',
+          title: 'Guest Mode, security hardening & legal compliance',
           blocks: [
             {
               type: 'paragraph',
-              text: 'updateSession() runs on incoming requests to refresh Supabase SSR cookies transparently, redirects unauthenticated visitors away from /dashboard, /board, /calendar, and /settings to /login?next=<pathname>, bounces authenticated users away from /login, /signup, and /forgot-password to /dashboard, and passes straight through when Supabase is unconfigured (Local Preview Mode).',
+              text: 'updateSession() (src/lib/supabase/middleware.ts) refreshes Supabase SSR cookies transparently, redirects unauthenticated visitors away from /dashboard, /board, /calendar, and /settings to /login?next=<pathname>, and allows zero-persistence Guest Mode exploration when the cadence_guest=1 session cookie (src/lib/guest.ts) is set.',
+            },
+            {
+              type: 'list',
+              items: [
+                {
+                  title: 'Same-Origin CSRF & Redirect Guards (src/lib/security/)',
+                  detail: 'verifySameOrigin() protects destructive and state-changing API routes, while redirect helpers prevent open redirects during auth and OAuth callbacks alongside HTTP security headers in next.config.ts.',
+                },
+                {
+                  title: 'Schema-Scoped Account Data Deletion (DELETE /api/account/data)',
+                  detail: 'Revokes any linked Google Calendar OAuth token and deletes all user-owned rows strictly inside the cadence schema (tasks, tags, workspaces, google_calendar_connections, profiles) without deleting shared auth.users accounts.',
+                },
+                {
+                  title: 'Legal Pages (/privacy & /terms)',
+                  detail: 'Dedicated Privacy Policy and Terms of Service routes rendered via LegalLayout.tsx documenting Google Calendar scopes, cookies, and deletion controls.',
+                },
+              ],
             },
           ],
         },
@@ -305,7 +322,7 @@ export const cadenceDocs: ProjectDocumentation = {
       title: 'Cadence',
       subtitle: 'HTTP Route Reference, Environment Matrix & Local Commands',
       lead: 'Complete reference for all Next.js App Router API endpoints, Server Actions, environment configuration, and GitHub Actions verification commands.',
-      badge: '9 Routes',
+      badge: '10 Routes',
       sections: [
         {
           id: 'http-routes',
@@ -325,6 +342,7 @@ export const cadenceDocs: ProjectDocumentation = {
                 ['GET /api/backup/export', 'Authenticated', 'Streams schemaVersion 1.0 JSON backup attachment (cadence-backup-YYYY-MM-DD.json)'],
                 ['POST /api/backup/import', 'Authenticated', 'Zod-validates uploaded JSON backup, remaps workspace/tag IDs, and inserts tasks & subtasks'],
                 ['GET /api/calendar/ics', 'Authenticated', 'Generates RFC-5545 text/calendar (.ics) download for all dated tasks'],
+                ['DELETE /api/account/data', 'Authenticated + CSRF', 'Revokes Google OAuth token and deletes all user rows strictly inside cadence.* without touching shared auth.users'],
               ],
             },
           ],
