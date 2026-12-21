@@ -20,8 +20,11 @@ Centralized technical documentation portal for projects built and maintained by 
 | **R-01** | **Grid World RL Studio** | `v0.2.0` | Intelligence | [rl-gridworld-qlearning.vercel.app](https://rl-gridworld-qlearning.vercel.app/) | [kamal-hq/rl-gridworld-qlearning](https://github.com/kamal-hq/rl-gridworld-qlearning) |
 | **B-01** | **Booking Engine** | `v1.0.0` | Infrastructure | [kamal-booking-engine.vercel.app](https://kamal-booking-engine.vercel.app/) | [kamal-hq/booking-engine](https://github.com/kamal-hq/booking-engine) |
 | **F-01** | **Front-End Showcase** | `v1.0.0` | Tools | [kamal-frontend-showcase.vercel.app](https://kamal-frontend-showcase.vercel.app/) | [kamal-hq/frontend-showcase](https://github.com/kamal-hq/frontend-showcase) |
+| **F-02** | **Financial Data API** | `v1.0.0` | Infrastructure | [fin-data-api.onrender.com/docs](https://fin-data-api.onrender.com/docs) | [kamal-hq/fin_data_api](https://github.com/kamal-hq/fin_data_api) |
 | **S-01** | **SEC 13F Analyzer** | `v1.1.0` | Data | — | [kamal-hq/sec_13f_analyzer](https://github.com/kamal-hq/sec_13f_analyzer) |
 | **S-02** | **SEC 13F Autopilot** | `v0.1.0` | Infrastructure | — | [kamal-hq/sec_13f_autopilot](https://github.com/kamal-hq/sec_13f_autopilot) |
+| **F-03** | **Financial Report Pipeline** | `v1.0.0` | Data | — | [kamal-hq/fin_report_pipeline](https://github.com/kamal-hq/fin_report_pipeline) |
+| **R-02** | **Retention & ROI Analytics** | `v1.0.0` | Data | — | [kamal-hq/retention_roi_analytics](https://github.com/kamal-hq/retention_roi_analytics) |
 
 ---
 

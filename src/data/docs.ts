@@ -4,8 +4,11 @@ import { ascendAiDocs } from './projects/ascend-ai'
 import { bookingEngineDocs } from './projects/booking-engine'
 import { cadenceDocs } from './projects/cadence'
 import { deskConvertDocs } from './projects/deskconvert'
+import { finDataApiDocs } from './projects/fin-data-api'
+import { finReportPipelineDocs } from './projects/fin-report-pipeline'
 import { frontendShowcaseDocs } from './projects/frontend-showcase'
 import { prospectIqDocs } from './projects/prospectiq'
+import { retentionRoiAnalyticsDocs } from './projects/retention-roi-analytics'
 import { rlGridworldDocs } from './projects/rl-gridworld-qlearning'
 import { sec13fAnalyzerDocs } from './projects/sec-13f-analyzer'
 import { sec13fAutopilotDocs } from './projects/sec-13f-autopilot'
@@ -56,8 +59,11 @@ const projectDocsRegistry: Record<string, ProjectDocumentation> = {
   'rl-gridworld-qlearning': rlGridworldDocs,
   'booking-engine': bookingEngineDocs,
   'frontend-showcase': frontendShowcaseDocs,
+  'fin-data-api': finDataApiDocs,
   'sec-13f-analyzer': sec13fAnalyzerDocs,
   'sec-13f-autopilot': sec13fAutopilotDocs,
+  'fin-report-pipeline': finReportPipelineDocs,
+  'retention-roi-analytics': retentionRoiAnalyticsDocs,
 }
 
 function buildDefaultProjectDocs(project: Project): ProjectDocumentation {

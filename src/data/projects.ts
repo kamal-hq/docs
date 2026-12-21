@@ -12,7 +12,7 @@ export type Project = {
   tags: string[]
   category: 'Intelligence' | 'Tools' | 'Infrastructure' | 'Data'
   accent: string
-  glyph: 'spark' | 'convert' | 'orbit' | 'signal' | 'lens' | 'keyboard' | 'cadence' | 'radar' | 'rl' | 'calendar' | 'showcase'
+  glyph: 'spark' | 'convert' | 'orbit' | 'signal' | 'lens' | 'keyboard' | 'cadence' | 'radar' | 'rl' | 'calendar' | 'showcase' | 'api' | 'report' | 'retention'
   repoUrl?: string
   liveUrl?: string
 }
@@ -169,6 +169,21 @@ export const manualProjects: Project[] = [
     liveUrl: 'https://kamal-frontend-showcase.vercel.app/',
   },
   {
+    slug: 'fin-data-api',
+    code: 'F-02',
+    title: 'Financial Data API',
+    version: 'v1.0.0',
+    status: 'Production',
+    summary:
+      'Secured, strictly read-only FastAPI cloud service on Render serving synced SEC XBRL peer financials & TTM ratios plus 13F convergence contract fixtures, backed by SHA-256 hashed API keys, sliding-window rate limits, and Power Query BI connectors.',
+    tags: ['FastAPI', 'SQLite RO', 'Docker', 'Render', 'Power Query'],
+    category: 'Infrastructure',
+    accent: '#0ea5e9',
+    glyph: 'api',
+    repoUrl: 'https://github.com/kamal-hq/fin_data_api',
+    liveUrl: 'https://fin-data-api.onrender.com/docs',
+  },
+  {
     slug: 'sec-13f-analyzer',
     code: 'S-01',
     title: 'SEC 13F Analyzer',
@@ -195,6 +210,34 @@ export const manualProjects: Project[] = [
     accent: '#7b61ff',
     glyph: 'orbit',
     repoUrl: 'https://github.com/kamal-hq/sec_13f_autopilot',
+  },
+  {
+    slug: 'fin-report-pipeline',
+    code: 'F-03',
+    title: 'Financial Report Pipeline',
+    version: 'v1.0.0',
+    status: 'Production',
+    summary:
+      'End-to-end FP&A automation pipeline ingesting SEC EDGAR XBRL filings for 5 Consumer Staples peers across 23 quarters (2021-Q1 to 2026-Q3) into a validated SQLite star schema, with held-out forecast backtesting, live-formula Excel/PDF packs, and R1–R8 audited commentary.',
+    tags: ['Python 3.11+', 'SEC XBRL', 'SQLite', 'openpyxl', 'ReportLab'],
+    category: 'Data',
+    accent: '#10b981',
+    glyph: 'report',
+    repoUrl: 'https://github.com/kamal-hq/fin_report_pipeline',
+  },
+  {
+    slug: 'retention-roi-analytics',
+    code: 'R-02',
+    title: 'Retention & ROI Analytics',
+    version: 'v1.0.0',
+    status: 'Production',
+    summary:
+      'Reconciled SQLite star-schema warehouse (99,441 orders, 93,358 unique customers, R$ 13.22M revenue), cohort/RFM/Logit churn analytics, campaign ROI & sensitivity simulator, and a 179.5 KB aggregated 3-page Power BI executive model on the Olist e-commerce dataset.',
+    tags: ['SQLite', 'SQL', 'statsmodels', 'openpyxl', 'Power BI'],
+    category: 'Data',
+    accent: '#ec4899',
+    glyph: 'retention',
+    repoUrl: 'https://github.com/kamal-hq/retention_roi_analytics',
   },
 ]
 

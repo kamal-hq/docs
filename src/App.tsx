@@ -32,6 +32,9 @@ type IconName =
   | 'rl'
   | 'calendar'
   | 'showcase'
+  | 'api'
+  | 'report'
+  | 'retention'
   | 'github'
 
 const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '')
@@ -153,6 +156,21 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
         <path d="M3 9h18M7 6.5h.01M10 6.5h.01" />
         <rect x="6.5" y="12" width="4.5" height="5" rx="1" />
         <path d="M14 13h4M14 16h2.5" />
+      </>
+    ),
+    api: (
+      <path d="M8 7 3.5 12 8 17M16 7l4.5 5L16 17M13.5 5.5l-3 13" />
+    ),
+    report: (
+      <>
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+        <path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2" />
+      </>
+    ),
+    retention: (
+      <>
+        <path d="M20 11a8 8 0 0 0-14.5-4.6L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.5 4.6L20 15.5M20 20v-4.5h-4.5" />
+        <circle cx="12" cy="12" r="2" />
       </>
     ),
     github: (
