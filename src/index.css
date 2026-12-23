@@ -172,11 +172,14 @@ kbd { font: 500 10px/1 var(--mono); color: var(--faint); border: 1px solid var(-
 .doc-content { padding: 76px clamp(42px, 6vw, 92px) 100px; max-width: 820px; background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(6px); }
 .doc-label { display: flex; gap: 20px; color: var(--faint); font: 500 8px var(--mono); letter-spacing: .12em; }
 .doc-label span:first-child { color: var(--accent); }
-.doc-title h1 { font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -.055em; font-weight: 600; margin: 20px 0 24px; }
+.doc-title h1, .doc-title .doc-chapter-heading { font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -.055em; font-weight: 600; margin: 20px 0 24px; }
+.doc-title .doc-chapter-heading em { font-style: normal; color: var(--muted); font-weight: 400; }
+.doc-chapter { scroll-margin-top: 88px; }
+.doc-chapter-next { margin-top: 88px; padding-top: 72px; border-top: 1px solid var(--line-strong); }
 .doc-title > p { font-size: 16px; line-height: 1.75; color: var(--muted); max-width: 650px; }
 .doc-rule { border-top: 1px solid var(--line); margin: 45px 0; position: relative; }
 .doc-rule span { position: absolute; right: 0; top: -10px; background: var(--bg); padding-left: 10px; color: var(--faint); font: 500 8px var(--mono); }
-.doc-content section { scroll-margin-top: 100px; margin: 0 0 42px; }
+.doc-content section { scroll-margin-top: 96px; margin: 0 0 42px; }
 .doc-content h2 { font-size: 24px; letter-spacing: -.035em; margin-bottom: 15px; font-weight: 600; }
 .doc-content section > p { color: var(--muted); line-height: 1.8; font-size: 13px; }
 .callout { display: flex; gap: 15px; border: 1px solid var(--line); border-left: 2px solid #2b6dff; background: color-mix(in srgb, #2b6dff 4%, var(--surface)); padding: 17px 19px; margin: 32px 0 42px; }
@@ -221,6 +224,7 @@ td code { color: var(--ink); font: 500 9px var(--mono); }
 .page-nav strong { font-size: 12px; }
 .right-sidebar { border-left: 1px solid var(--line); position: sticky; top: 64px; align-self: start; height: calc(100vh - 64px); padding: 44px 28px; background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(10px); }
 .toc-title { color: var(--faint); font: 600 8px var(--mono); letter-spacing: .13em; }
+.toc-chapter { display: block; margin-top: 8px; color: var(--ink); font: 500 10px var(--mono); letter-spacing: .04em; }
 .right-sidebar nav { display: flex; flex-direction: column; border-left: 1px solid var(--line); margin-top: 16px; }
 .right-sidebar nav a { color: var(--muted); text-decoration: none; font-size: 10px; padding: 7px 0 7px 15px; margin-left: -1px; border-left: 1px solid transparent; }
 .right-sidebar nav a.active { color: var(--ink); border-left: 1px solid var(--accent); }
@@ -273,7 +277,8 @@ td code { color: var(--ink); font: 500 9px var(--mono); }
   .sidebar-mobile-head { display: flex; height: 40px; justify-content: space-between; align-items: flex-start; color: var(--faint); font: 500 8px var(--mono); letter-spacing: .12em; }
   .mobile-overlay { display: block; position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / .4); }
   .doc-content { padding: 54px 20px 70px; }
-  .doc-title h1 { font-size: 44px; }
+  .doc-title h1, .doc-title .doc-chapter-heading { font-size: 44px; }
+  .doc-chapter-next { margin-top: 64px; padding-top: 52px; }
   .principles { grid-template-columns: 1fr; }
   .principles div { min-height: 120px; }
   .principles div + div { border-left: 0; border-top: 1px solid var(--line); }

@@ -3,10 +3,12 @@ import { adlensPkDocs } from './projects/adlens-pk'
 import { ascendAiDocs } from './projects/ascend-ai'
 import { bookingEngineDocs } from './projects/booking-engine'
 import { cadenceDocs } from './projects/cadence'
+import { crawlRankStudioDocs } from './projects/crawlrank-studio'
 import { deskConvertDocs } from './projects/deskconvert'
 import { finDataApiDocs } from './projects/fin-data-api'
 import { finReportPipelineDocs } from './projects/fin-report-pipeline'
 import { frontendShowcaseDocs } from './projects/frontend-showcase'
+import { nabzDocs } from './projects/nabz'
 import { prospectIqDocs } from './projects/prospectiq'
 import { retentionRoiAnalyticsDocs } from './projects/retention-roi-analytics'
 import { rlGridworldDocs } from './projects/rl-gridworld-qlearning'
@@ -60,10 +62,12 @@ const projectDocsRegistry: Record<string, ProjectDocumentation> = {
   'booking-engine': bookingEngineDocs,
   'frontend-showcase': frontendShowcaseDocs,
   'fin-data-api': finDataApiDocs,
+  nabz: nabzDocs,
   'sec-13f-analyzer': sec13fAnalyzerDocs,
   'sec-13f-autopilot': sec13fAutopilotDocs,
   'fin-report-pipeline': finReportPipelineDocs,
   'retention-roi-analytics': retentionRoiAnalyticsDocs,
+  'crawlrank-studio': crawlRankStudioDocs,
 }
 
 function buildDefaultProjectDocs(project: Project): ProjectDocumentation {

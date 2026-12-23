@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CosmicBackground } from './components/CosmicBackground'
 import { categories, portalConfig, projects, type Project } from './data/projects'
 import {
@@ -35,6 +35,8 @@ type IconName =
   | 'api'
   | 'report'
   | 'retention'
+  | 'pulse'
+  | 'graph'
   | 'github'
 
 const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '')
@@ -173,6 +175,15 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
         <circle cx="12" cy="12" r="2" />
       </>
     ),
+    pulse: <path d="M2.5 12h4l2.5-6.5 4 13 3-8.5 2 2h3.5" />,
+    graph: (
+      <>
+        <circle cx="6" cy="12" r="2.5" />
+        <circle cx="17.5" cy="6" r="2.5" />
+        <circle cx="17.5" cy="18" r="2.5" />
+        <path d="m8.2 10.9 7.1-3.8M8.2 13.1l7.1 3.8M17.5 8.5v7" />
+      </>
+    ),
     github: (
       <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4M9 18c-4.51 2-5-2-7-2" />
     ),
@@ -210,10 +221,20 @@ function Logo({ compact = false }: { compact?: boolean }) {
   )
 }
 
-function navigate(path: string) {
+function getChapterDomId(pageId: string) {
+  return `chapter-${pageId}`
+}
+
+function getSectionDomId(pageId: string, sectionId: string) {
+  return `${pageId}--${sectionId}`
+}
+
+function navigate(path: string, { scrollTop = true }: { scrollTop?: boolean } = {}) {
   window.history.pushState({}, '', withBase(path))
   window.dispatchEvent(new PopStateEvent('popstate'))
-  window.scrollTo({ top: 0, behavior: 'smooth' })
+  if (scrollTop) {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 }
 
 function useRoute() {
@@ -735,15 +756,18 @@ function LeftSidebar({
   project,
   docs,
   activePageId,
+  onSelectPage,
   open,
   close,
 }: {
   project: Project
   docs: ProjectDocumentation
   activePageId: string
+  onSelectPage: (pageId: string) => void
   open: boolean
   close: () => void
 }) {
+  const sidebarRef = useRef<HTMLElement | null>(null)
   const grouped = useMemo(() => {
     const map = new Map<string, DocPage[]>()
     for (const page of docs.pages) {
@@ -754,8 +778,15 @@ function LeftSidebar({
     return Array.from(map.entries())
   }, [docs.pages])
 
+  useEffect(() => {
+    const sidebar = sidebarRef.current
+    if (!sidebar || sidebar.scrollHeight <= sidebar.clientHeight) return
+    const activeLink = sidebar.querySelector<HTMLAnchorElement>('.docs-nav a.active')
+    activeLink?.scrollIntoView({ block: 'nearest' })
+  }, [activePageId])
+
   return (
-    <aside className={`left-sidebar ${open ? 'open' : ''}`}>
+    <aside ref={sidebarRef} className={`left-sidebar ${open ? 'open' : ''}`}>
       <div className="sidebar-mobile-head">
         <span>NAVIGATION</span>
         <button onClick={close} aria-label="Close navigation">
@@ -781,7 +812,7 @@ function LeftSidebar({
                 href={withBase(`/docs/${project.slug}/${item.id}`)}
                 onClick={(e) => {
                   e.preventDefault()
-                  navigate(`/docs/${project.slug}/${item.id}`)
+                  onSelectPage(item.id)
                   close()
                 }}
               >
@@ -812,65 +843,67 @@ function LeftSidebar({
 }
 
 function DocContent({
-  project,
   docs,
-  page,
 }: {
-  project: Project
   docs: ProjectDocumentation
-  page: DocPage
 }) {
-  const pageIndex = docs.pages.findIndex((p) => p.id === page.id)
-  const prevPage = pageIndex > 0 ? docs.pages[pageIndex - 1] : null
-  const nextPage = pageIndex >= 0 && pageIndex < docs.pages.length - 1 ? docs.pages[pageIndex + 1] : null
-
   return (
     <article className="doc-content">
-      <div className="doc-title">
-        <div className="doc-label">
-          <span>{page.categoryLabel}</span>
-          <span>{page.readTime}</span>
+      {docs.pages.map((page, pageIndex) => (
+        <div
+          key={page.id}
+          id={getChapterDomId(page.id)}
+          className={`doc-chapter ${pageIndex > 0 ? 'doc-chapter-next' : ''}`}
+          data-page-id={page.id}
+        >
+          <div className="doc-title">
+            <div className="doc-label">
+              <span>{page.categoryLabel}</span>
+              <span>{page.readTime}</span>
+            </div>
+            {pageIndex === 0 ? (
+              <h1>
+                {page.title}
+                {page.subtitle && (
+                  <>
+                    <br />
+                    <em>{page.subtitle}</em>
+                  </>
+                )}
+              </h1>
+            ) : (
+              <h2 className="doc-chapter-heading">
+                {page.title}
+                {page.subtitle && (
+                  <>
+                    <br />
+                    <em>{page.subtitle}</em>
+                  </>
+                )}
+              </h2>
+            )}
+            <p>{page.lead}</p>
+          </div>
+          <div className="doc-rule">
+            <span>{String(pageIndex + 1).padStart(2, '0')}</span>
+          </div>
+          {page.sections.map((section) => (
+            <section key={section.id} id={getSectionDomId(page.id, section.id)}>
+              <h2>{section.title}</h2>
+              {section.blocks.map((block, bi) => renderBlock(block, bi))}
+            </section>
+          ))}
         </div>
-        <h1>
-          {page.title}
-          {page.subtitle && (
-            <>
-              <br />
-              <em>{page.subtitle}</em>
-            </>
-          )}
-        </h1>
-        <p>{page.lead}</p>
-      </div>
-      <div className="doc-rule">
-        <span>{String(pageIndex + 1).padStart(2, '0')}</span>
-      </div>
-      {page.sections.map((section) => (
-        <section key={section.id} id={section.id}>
-          <h2>{section.title}</h2>
-          {section.blocks.map((block, bi) => renderBlock(block, bi))}
-        </section>
       ))}
       <nav className="page-nav">
-        <button
-          onClick={() =>
-            navigate(prevPage ? `/docs/${project.slug}/${prevPage.id}` : '/')
-          }
-        >
-          <small>← PREVIOUS</small>
-          <strong>{prevPage ? prevPage.label : 'Project directory'}</strong>
+        <button onClick={() => navigate('/')}>
+          <small>← DIRECTORY</small>
+          <strong>All projects</strong>
         </button>
-        {nextPage ? (
-          <button onClick={() => navigate(`/docs/${project.slug}/${nextPage.id}`)}>
-            <small>NEXT →</small>
-            <strong>{nextPage.label}</strong>
-          </button>
-        ) : (
-          <button onClick={() => navigate('/')}>
-            <small>INDEX →</small>
-            <strong>All projects</strong>
-          </button>
-        )}
+        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+          <small>TOP ↑</small>
+          <strong>Back to start</strong>
+        </button>
       </nav>
     </article>
   )
@@ -880,24 +913,38 @@ function RightSidebar({
   page,
   activeSectionId,
   progress,
+  chapterIndex,
+  chapterCount,
 }: {
   page: DocPage
   activeSectionId: string
   progress: number
+  chapterIndex: number
+  chapterCount: number
 }) {
   return (
     <aside className="right-sidebar">
       <span className="toc-title">ON THIS PAGE</span>
+      <span className="toc-chapter">
+        {String(chapterIndex + 1).padStart(2, '0')}/{String(chapterCount).padStart(2, '0')} · {page.label}
+      </span>
       <nav>
-        {page.sections.map((item) => (
-          <a
-            className={item.id === activeSectionId ? 'active' : ''}
-            key={item.id}
-            href={`#${item.id}`}
-          >
-            {item.title}
-          </a>
-        ))}
+        {page.sections.map((item) => {
+          const domId = getSectionDomId(page.id, item.id)
+          return (
+            <a
+              className={domId === activeSectionId ? 'active' : ''}
+              key={domId}
+              href={`#${domId}`}
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById(domId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }}
+            >
+              {item.title}
+            </a>
+          )
+        })}
       </nav>
       <div className="toc-progress">
         <span>READING PROGRESS</span>
@@ -925,13 +972,62 @@ function Docs({
 }) {
   const [menu, setMenu] = useState(false)
   const docs = useMemo(() => getProjectDocs(project), [project])
-  const activePage = docs.pages.find((p) => p.id === pageId) ?? docs.pages[0]
-  const [activeSectionId, setActiveSectionId] = useState(activePage.sections[0]?.id ?? '')
+  const initialPage = docs.pages.find((p) => p.id === pageId) ?? docs.pages[0]
+  const [activePageId, setActivePageId] = useState(initialPage.id)
+  const [activeSectionId, setActiveSectionId] = useState(
+    getSectionDomId(initialPage.id, initialPage.sections[0]?.id ?? ''),
+  )
   const [progress, setProgress] = useState(0)
+  const programmaticScrollUntilRef = useRef(0)
+  const lastProjectSlugRef = useRef<string | null>(null)
+
+  const scrollToPage = useCallback(
+    (targetPageId: string, behavior: ScrollBehavior = 'smooth') => {
+      const targetPage = docs.pages.find((p) => p.id === targetPageId) ?? docs.pages[0]
+      if (!targetPage) return
+      programmaticScrollUntilRef.current = performance.now() + (behavior === 'smooth' ? 750 : 120)
+      setActivePageId(targetPage.id)
+      setActiveSectionId(getSectionDomId(targetPage.id, targetPage.sections[0]?.id ?? ''))
+      if (targetPage.id === docs.pages[0]?.id) {
+        window.scrollTo({ top: 0, behavior })
+      } else {
+        document
+          .getElementById(getChapterDomId(targetPage.id))
+          ?.scrollIntoView({ behavior, block: 'start' })
+      }
+    },
+    [docs],
+  )
+
+  const handleSelectPage = useCallback(
+    (targetPageId: string) => {
+      window.history.pushState({}, '', withBase(`/docs/${project.slug}/${targetPageId}`))
+      scrollToPage(targetPageId, 'smooth')
+    },
+    [project.slug, scrollToPage],
+  )
 
   useEffect(() => {
-    setActiveSectionId(activePage.sections[0]?.id ?? '')
-  }, [activePage])
+    const isNewProject = lastProjectSlugRef.current !== project.slug
+    lastProjectSlugRef.current = project.slug
+    const targetPage = docs.pages.find((p) => p.id === pageId) ?? docs.pages[0]
+    if (!targetPage) return
+
+    if (isNewProject) {
+      if (pageId && pageId !== docs.pages[0]?.id && targetPage.id === pageId) {
+        window.requestAnimationFrame(() => scrollToPage(targetPage.id, 'auto'))
+      } else {
+        programmaticScrollUntilRef.current = performance.now() + 120
+        setActivePageId(targetPage.id)
+        setActiveSectionId(getSectionDomId(targetPage.id, targetPage.sections[0]?.id ?? ''))
+        setProgress(0)
+        window.scrollTo({ top: 0, behavior: 'auto' })
+      }
+      return
+    }
+
+    window.requestAnimationFrame(() => scrollToPage(targetPage.id, 'smooth'))
+  }, [project.slug, pageId, docs, scrollToPage])
 
   useEffect(() => {
     const onScroll = () => {
@@ -939,20 +1035,57 @@ function Docs({
       const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / scrollMax) * 100)))
       setProgress(pct)
 
-      let current = activePage.sections[0]?.id ?? ''
-      for (const sec of activePage.sections) {
-        const el = document.getElementById(sec.id)
-        if (el && el.getBoundingClientRect().top <= 140) {
-          current = sec.id
+      if (performance.now() < programmaticScrollUntilRef.current) return
+
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24
+      let currentPage = docs.pages[0]
+      let currentSectionDomId = currentPage
+        ? getSectionDomId(currentPage.id, currentPage.sections[0]?.id ?? '')
+        : ''
+
+      if (atBottom && docs.pages.length > 0) {
+        currentPage = docs.pages[docs.pages.length - 1]
+        const lastSec = currentPage.sections[currentPage.sections.length - 1]
+        currentSectionDomId = lastSec ? getSectionDomId(currentPage.id, lastSec.id) : ''
+      } else {
+        for (const p of docs.pages) {
+          const el = document.getElementById(getChapterDomId(p.id))
+          if (el && el.getBoundingClientRect().top <= 160) {
+            currentPage = p
+          }
+        }
+        if (currentPage) {
+          currentSectionDomId = getSectionDomId(currentPage.id, currentPage.sections[0]?.id ?? '')
+          for (const sec of currentPage.sections) {
+            const domId = getSectionDomId(currentPage.id, sec.id)
+            const el = document.getElementById(domId)
+            if (el && el.getBoundingClientRect().top <= 170) {
+              currentSectionDomId = domId
+            }
+          }
         }
       }
-      setActiveSectionId(current)
+
+      if (!currentPage) return
+      setActivePageId(currentPage.id)
+      setActiveSectionId(currentSectionDomId)
+
+      const routeMatch = normalizeRoute(window.location.pathname).match(/^\/docs\/([^/]+)(?:\/([^/]+))?/)
+      if (routeMatch && routeMatch[1] === project.slug && routeMatch[2] !== currentPage.id) {
+        window.history.replaceState({}, '', withBase(`/docs/${project.slug}/${currentPage.id}`))
+      }
     }
 
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [activePage])
+  }, [project.slug, docs])
+
+  const activeChapterIndex = Math.max(
+    0,
+    docs.pages.findIndex((p) => p.id === activePageId),
+  )
+  const activePage = docs.pages[activeChapterIndex] ?? docs.pages[0]
 
   return (
     <div className="docs-page">
@@ -971,11 +1104,18 @@ function Docs({
           project={project}
           docs={docs}
           activePageId={activePage.id}
+          onSelectPage={handleSelectPage}
           open={menu}
           close={() => setMenu(false)}
         />
-        <DocContent project={project} docs={docs} page={activePage} />
-        <RightSidebar page={activePage} activeSectionId={activeSectionId} progress={progress} />
+        <DocContent docs={docs} />
+        <RightSidebar
+          page={activePage}
+          activeSectionId={activeSectionId}
+          progress={progress}
+          chapterIndex={activeChapterIndex}
+          chapterCount={docs.pages.length}
+        />
       </div>
     </div>
   )

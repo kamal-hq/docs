@@ -12,7 +12,7 @@ export type Project = {
   tags: string[]
   category: 'Intelligence' | 'Tools' | 'Infrastructure' | 'Data'
   accent: string
-  glyph: 'spark' | 'convert' | 'orbit' | 'signal' | 'lens' | 'keyboard' | 'cadence' | 'radar' | 'rl' | 'calendar' | 'showcase' | 'api' | 'report' | 'retention'
+  glyph: 'spark' | 'convert' | 'orbit' | 'signal' | 'lens' | 'keyboard' | 'cadence' | 'radar' | 'rl' | 'calendar' | 'showcase' | 'api' | 'report' | 'retention' | 'pulse' | 'graph'
   repoUrl?: string
   liveUrl?: string
 }
@@ -184,6 +184,21 @@ export const manualProjects: Project[] = [
     liveUrl: 'https://fin-data-api.onrender.com/docs',
   },
   {
+    slug: 'nabz',
+    code: 'N-01',
+    title: 'Nabz',
+    version: 'v0.1.0',
+    status: 'Production',
+    summary:
+      'Open Pakistan PSX market-intelligence toolkit with polite EOD ingestion across KSE-30 (37,296 rows), a config-driven 4-pillar 0–100 financial-health score, validated <=150-word daily WhatsApp briefs, a 51-page Vercel static site, and a 12-month GTM KPI model.',
+    tags: ['Python 3.12', 'SQLite', 'PSX EOD', 'Jinja2', 'Vercel'],
+    category: 'Data',
+    accent: '#cb382f',
+    glyph: 'pulse',
+    repoUrl: 'https://github.com/kamal-hq/nabz',
+    liveUrl: 'https://mfknbs-nabz.vercel.app',
+  },
+  {
     slug: 'sec-13f-analyzer',
     code: 'S-01',
     title: 'SEC 13F Analyzer',
@@ -238,6 +253,20 @@ export const manualProjects: Project[] = [
     accent: '#ec4899',
     glyph: 'retention',
     repoUrl: 'https://github.com/kamal-hq/retention_roi_analytics',
+  },
+  {
+    slug: 'crawlrank-studio',
+    code: 'C-02',
+    title: 'CrawlRank Studio',
+    version: 'v1.0.0',
+    status: 'Production',
+    summary:
+      'Interactive full-stack PageRank, Technical SEO, Knowledge Graph, and OpenGeo ETL learning studio (FastAPI + SQLite WAL + D3 v7 + Leaflet 1.9.4) with iteration scrubbing, dangling-sink toggle, What-If link sandbox, polite BFS crawler, and 271 seeded universities.',
+    tags: ['FastAPI', 'D3 v7', 'Leaflet', 'SQLite WAL', 'PageRank'],
+    category: 'Tools',
+    accent: '#a855f7',
+    glyph: 'graph',
+    repoUrl: 'https://github.com/kamal-hq/crawlrank-studio',
   },
 ]
 
