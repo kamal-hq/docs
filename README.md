@@ -26,7 +26,7 @@ Centralized technical documentation portal for projects built and maintained by 
 | **S-02** | **SEC 13F Autopilot** | `v0.1.0` | Infrastructure | — | [kamal-hq/sec_13f_autopilot](https://github.com/kamal-hq/sec_13f_autopilot) |
 | **F-03** | **Financial Report Pipeline** | `v1.0.0` | Data | — | [kamal-hq/fin_report_pipeline](https://github.com/kamal-hq/fin_report_pipeline) |
 | **R-02** | **Retention & ROI Analytics** | `v1.0.0` | Data | — | [kamal-hq/retention_roi_analytics](https://github.com/kamal-hq/retention_roi_analytics) |
-| **C-02** | **CrawlRank Studio** | `v1.0.0` | Tools | — | [kamal-hq/crawlrank-studio](https://github.com/kamal-hq/crawlrank-studio) |
+| **C-02** | **CrawlRank Studio** | `v1.0.0` | Tools | [crawlrank-studio.onrender.com](https://crawlrank-studio.onrender.com/) | [kamal-hq/crawlrank-studio](https://github.com/kamal-hq/crawlrank-studio) |
 
 ---
 

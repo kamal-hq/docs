@@ -267,6 +267,7 @@ export const manualProjects: Project[] = [
     accent: '#a855f7',
     glyph: 'graph',
     repoUrl: 'https://github.com/kamal-hq/crawlrank-studio',
+    liveUrl: 'https://crawlrank-studio.onrender.com/',
   },
 ]
 

@@ -339,6 +339,12 @@ export const crawlRankStudioDocs: ProjectDocumentation = {
                 ['DELETE /api/geo/locations/{id}', 'Delete a custom live_nominatim record (seeded rows protected).'],
               ],
             },
+            {
+              type: 'callout',
+              variant: 'note',
+              title: 'LIVE DEPLOYMENT (RENDER FREE TIER)',
+              text: 'Live app is deployed at https://crawlrank-studio.onrender.com/ with interactive Swagger UI at https://crawlrank-studio.onrender.com/docs. Hosted on Render Free Tier — the first request after inactivity may take ~30–60 seconds to wake up.',
+            },
           ],
         },
         {
