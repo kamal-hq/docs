@@ -91,7 +91,7 @@ export const manualProjects: Project[] = [
     accent: '#06b6d4',
     glyph: 'keyboard',
     repoUrl: 'https://github.com/kamal-hq/TypeSimulator',
-    liveUrl: 'https://typesimulator-frontend.vercel.app/',
+    liveUrl: 'https://type-simulator.vercel.app/',
   },
   {
     slug: 'cadence',

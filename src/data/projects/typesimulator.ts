@@ -22,7 +22,7 @@ export const typeSimulatorDocs: ProjectDocumentation = {
               type: 'callout',
               variant: 'note',
               title: 'LIVE WEB SANDBOX',
-              text: 'Try biomechanical cadence, QWERTY typo simulation, and text sanitization live in the browser at https://typesimulator-frontend.vercel.app/ (or download the standalone Windows installer TypeSimulator-Setup-v2.0.2.exe).',
+              text: 'Try biomechanical cadence, QWERTY typo simulation, and text sanitization live in the browser at https://type-simulator.vercel.app/ (or download the standalone Windows installer TypeSimulator-Setup-v2.0.2.exe).',
             },
             {
               type: 'paragraph',

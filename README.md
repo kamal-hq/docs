@@ -14,7 +14,7 @@ Centralized technical documentation portal for projects built and maintained by 
 | **A-03** | **Ascend AI** | `v3.0` | Intelligence | [ascend-ai-sandy.vercel.app](https://ascend-ai-sandy.vercel.app/) | [kamal-hq/ascend-ai](https://github.com/kamal-hq/ascend-ai) |
 | **D-02** | **DeskConvert** | `v2.0.1` | Tools | [desk-convert.vercel.app](https://desk-convert.vercel.app/) | [kamal-hq/DeskConvert](https://github.com/kamal-hq/DeskConvert) |
 | **L-02** | **AdLens PK** | `v2.0.0` | Data | [adlens-pk.vercel.app](https://adlens-pk.vercel.app/) | [kamal-hq/adlens-pk](https://github.com/kamal-hq/adlens-pk) |
-| **T-02** | **TypeSimulator** | `v2.0.2` | Tools | [typesimulator-frontend.vercel.app](https://typesimulator-frontend.vercel.app/) | [kamal-hq/TypeSimulator](https://github.com/kamal-hq/TypeSimulator) |
+| **T-02** | **TypeSimulator** | `v2.0.2` | Tools | [type-simulator.vercel.app](https://type-simulator.vercel.app/) | [kamal-hq/TypeSimulator](https://github.com/kamal-hq/TypeSimulator) |
 | **C-01** | **Cadence** | `v1.0.0` | Tools | [kamal-cadence.vercel.app](https://kamal-cadence.vercel.app/) | [kamal-hq/cadence](https://github.com/kamal-hq/cadence) |
 | **P-03** | **ProspectIQ** | `v3.0.0` | Data | [kamal-prospectiq.vercel.app](https://kamal-prospectiq.vercel.app/) | [kamal-hq/prospectiq](https://github.com/kamal-hq/prospectiq) |
 | **R-01** | **Grid World RL Studio** | `v0.2.0` | Intelligence | [rl-gridworld-qlearning.vercel.app](https://rl-gridworld-qlearning.vercel.app/) | [kamal-hq/rl-gridworld-qlearning](https://github.com/kamal-hq/rl-gridworld-qlearning) |
