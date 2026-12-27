@@ -49,6 +49,20 @@ export const manualProjects: Project[] = [
     liveUrl: 'https://ascend-ai-sandy.vercel.app/',
   },
   {
+    slug: 'ai-call-agent',
+    code: 'V-02',
+    title: 'AI Call Agent',
+    version: 'v2.0.0',
+    status: 'Production',
+    summary:
+      'Hybrid Realtime + TwiML AI phone receptionist and VoxDesk voice operations console with neural edge-tts audio, echo-gated browser softphone, free-first + paid LLM tool calling, 8 scheduling/KB tools, and Java booking-engine integration.',
+    tags: ['FastAPI', 'Twilio Voice', 'WebSockets', 'edge-tts', 'React 19'],
+    category: 'Intelligence',
+    accent: '#38bdf8',
+    glyph: 'signal',
+    repoUrl: 'https://github.com/kamal-hq/ai-call-agent',
+  },
+  {
     slug: 'deskconvert',
     code: 'D-02',
     title: 'DeskConvert',

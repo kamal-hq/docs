@@ -12,6 +12,7 @@ Centralized technical documentation portal for projects built and maintained by 
 | Code | System | Version | Category | Live App | Repository |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **A-03** | **Ascend AI** | `v3.0` | Intelligence | [ascend-ai-sandy.vercel.app](https://ascend-ai-sandy.vercel.app/) | [kamal-hq/ascend-ai](https://github.com/kamal-hq/ascend-ai) |
+| **V-02** | **AI Call Agent** | `v2.0.0` | Intelligence | — | [kamal-hq/ai-call-agent](https://github.com/kamal-hq/ai-call-agent) |
 | **D-02** | **DeskConvert** | `v2.0.1` | Tools | [desk-convert.vercel.app](https://desk-convert.vercel.app/) | [kamal-hq/DeskConvert](https://github.com/kamal-hq/DeskConvert) |
 | **L-02** | **AdLens PK** | `v2.0.0` | Data | [adlens-pk.vercel.app](https://adlens-pk.vercel.app/) | [kamal-hq/adlens-pk](https://github.com/kamal-hq/adlens-pk) |
 | **T-02** | **TypeSimulator** | `v2.0.2` | Tools | [type-simulator.vercel.app](https://type-simulator.vercel.app/) | [kamal-hq/TypeSimulator](https://github.com/kamal-hq/TypeSimulator) |

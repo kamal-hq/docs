@@ -1,5 +1,6 @@
 import { projects, type Project } from './projects'
 import { adlensPkDocs } from './projects/adlens-pk'
+import { aiCallAgentDocs } from './projects/ai-call-agent'
 import { ascendAiDocs } from './projects/ascend-ai'
 import { bookingEngineDocs } from './projects/booking-engine'
 import { cadenceDocs } from './projects/cadence'
@@ -53,6 +54,7 @@ export type ProjectDocumentation = {
 
 const projectDocsRegistry: Record<string, ProjectDocumentation> = {
   'ascend-ai': ascendAiDocs,
+  'ai-call-agent': aiCallAgentDocs,
   deskconvert: deskConvertDocs,
   'adlens-pk': adlensPkDocs,
   typesimulator: typeSimulatorDocs,
