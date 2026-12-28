@@ -1,1 +1,104 @@
-{}
+{
+  "ai-call-agent": {
+    "slug": "ai-call-agent",
+    "updatedLabel": "SYNCED 2026-12-28",
+    "pages": [
+      {
+        "id": "introduction",
+        "label": "Introduction",
+        "group": "Getting Started",
+        "categoryLabel": "GETTING STARTED",
+        "readTime": "6 MIN READ",
+        "title": "Ai Call Agent",
+        "subtitle": "Documentation",
+        "lead": "Hybrid Realtime + TwiML AI Phone Receptionist & Voice Operations Console (FastAPI, WebSockets, Twilio, Neural edge-tts, React 19 + TypeScript)",
+        "sections": [
+          {
+            "id": "overview",
+            "title": "Overview",
+            "blocks": [
+              {
+                "type": "paragraph",
+                "text": "A production-ready Hybrid Realtime + TwiML AI Phone Receptionist & Appointment Agent built with FastAPI, WebSockets, Twilio Programmable Voice / Media Streams, neural edge-tts, SQLite, and a React 19 + TypeScript + Vite Voice Operations Console (web/)."
+              },
+              {
+                "type": "paragraph",
+                "text": "Start testing live spoken calls immediately for $0 using the built-in Browser Voice Simulator, neural edge-tts voice playback, adaptive mic turn-taking, and free offline/local/cloud LLM backends, then switch seamlessly to paid industry-grade providers via .env."
+              }
+            ]
+          },
+          {
+            "id": "key-capabilities",
+            "title": "Key Capabilities",
+            "blocks": [
+              {
+                "type": "paragraph",
+                "text": "• VoxDesk Voice Operations Console (web/): • Live Overview: Real-time KPI metrics, self-service resolution breakdown, channel counts, pending callback queue, and recent call cards. • Voice Simulator & Outbound Dialer: Interactive WebSocket softphone (/ws/browser-call) with word-overlap speech deduplication, Auto Hands-Free (adaptive silence timer + persistent prefix across browser restarts) and Push-to-Talk modes, Send now live override, free neural edge-tts MP3 synthesis (/api/v1/tts) with ranked browser voice fallback, instant caller barge-in, live tool-execution cards, and Twilio/simulated outbound dialing. • Call Intelligence: Master-detail call log explorer with search, outcome filters, AI summary, and turn-by-turn transcripts + function-calling audit logs. • Schedule Desk: Live appointment booking, rescheduling, cancellation, and dynamic open-slot checker. • Receptionist Studio: Configure live persona & routing (gather vs stream, local vs booking_engine), manage Services & Schedule (add/edit/delete bookable services, custom HH:MM daily time slots, and 1-click industry templates for Wellness, Dental, Medical Clinic, and Digital Advisory), manage the FAQ Knowledge Base, and inspect the Free & Paid Provider Matrix. • Dual-Mode Client (web/src/lib/api.ts): Connects automatically to FastAPI (/api/v1/* + /ws/browser-call) or runs standalone in localStorage demo mode when deployed statically to Vercel (web/vercel.json). • Hybrid Twilio Voice Architecture: • Turn-Based Fallback (VOICE_MODE=gather): <Gather input=\"speech dtmf\" bargeIn=\"true\"> + <Say> + <Dial> human transfer — compatible with every free and paid LLM backend. • Sub-Second Streaming (VOICE_MODE=stream): <Connect><Stream> over /ws/twilio-media bridging 8kHz g711_ulaw audio to the OpenAI Realtime API (server_vad + instant clear barge-in) or the offline mock protocol bridge. • Free-First + Paid-Ready LLM Providers (LLM_PROVIDER): • rule *(default)* — zero-key offline Receptionist Brain dynamically reading database services, schedule slots, and FAQs with multi-turn slot filling and full tool execution. • ollama — 100% free local open-source LLMs (llama3.2, qwen2.5). • groq — free-tier ultra-fast LPU cloud inference (llama-3.3-70b-versatile, ~250ms latency). • gemini — free-tier Google Gemini (gemini-2.5-flash). • openai — GPT-4o-mini / GPT-4o production tool calling. • echo — deterministic echo mode for smoke testing. • 8 Real Receptionist Tools & booking-engine Integration: • search_knowledge_base, check_availability, book_appointment, lookup_appointments, reschedule_appointment, cancel_appointment, take_message_or_callback, and request_human_transfer. • Works standalone with built-in SQLite scheduling (BOOKING_MODE=local) OR connects directly to the Java booking-engine REST API (BOOKING_MODE=booking_engine)."
+              },
+              {
+                "type": "paragraph",
+                "text": "See architecture.md, design.md, SECURITY_AUDIT.md, and docs/LEGACY_PROTOTYPE.md."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Quick Start",
+            "blocks": [
+              {
+                "type": "code",
+                "language": "powershell",
+                "code": "# 1. Backend setup & tests\npython -m venv .venv\n.\\.venv\\Scripts\\activate\npip install -r requirements.txt\nCopy-Item .env.example .env\npytest -q\n\n# 2. Build Voice Operations Console (served automatically at http://localhost:5000/)\ncd web\nnpm install\nnpm run build\ncd ..\n\n# 3. Start full-stack voice server ($0 free browser voice testing out of the box)\npython run.py"
+              },
+              {
+                "type": "paragraph",
+                "text": "Open http://localhost:5000/ for the full VoxDesk Voice Operations Console (or http://localhost:5000/simulator for the lightweight standalone simulator, or npm run dev inside web/ on port 5173)."
+              },
+              {
+                "type": "paragraph",
+                "text": "Upgrade to Natural Conversational LLM (Free Tier)"
+              },
+              {
+                "type": "paragraph",
+                "text": "Add a free API key to your local .env (never committed):"
+              },
+              {
+                "type": "code",
+                "language": "env",
+                "code": "LLM_PROVIDER=groq\nGROQ_API_KEY=your_groq_key_here"
+              },
+              {
+                "type": "paragraph",
+                "text": "*(Or set LLM_PROVIDER=gemini with GEMINI_API_KEY, or LLM_PROVIDER=ollama locally.)*"
+              },
+              {
+                "type": "paragraph",
+                "text": "Deploy"
+              },
+              {
+                "type": "paragraph",
+                "text": "• Full-Stack on Render (render.yaml + Dockerfile): Deploy directly from GitHub as a Docker web service with /api/v1/health checks, live WebSockets, SQLite, and neural edge-tts MP3 audio. • Static Demo Mirror on Vercel (web/vercel.json): Set Root Directory to web for instant zero-backend preview using the built-in localStorage fallback."
+              },
+              {
+                "type": "paragraph",
+                "text": "Connect Live Twilio Phone Number"
+              },
+              {
+                "type": "paragraph",
+                "text": "1. Expose port 5000 (or deploy via render.yaml / Dockerfile):"
+              },
+              {
+                "type": "terminal",
+                "command": "ngrok http 5000"
+              },
+              {
+                "type": "paragraph",
+                "text": "2. Set APP_ENV=production, ADMIN_API_KEY, PUBLIC_BASE_URL, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER, VALIDATE_TWILIO_SIGNATURE=true, REQUIRE_HTTPS_WEBHOOKS=true, and OUTBOUND_ALLOWLIST in .env. 3. Point your Twilio number's A Call Comes In webhook (HTTP POST) to https://<your-domain>/voice/incoming."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "slug": "ai-call-agent",
+    "code": "A-01",
+    "title": "Ai Call Agent",
+    "version": "v0.1",
+    "status": "Beta",
+    "summary": "Hybrid Realtime + TwiML AI Phone Receptionist & Voice Operations Console (FastAPI, WebSockets, Twilio, Neural edge-tts, React 19 + TypeScript)",
+    "tags": [
+      "Python",
+      "ai-agent",
+      "edge-tts"
+    ],
+    "category": "Intelligence",
+    "accent": "#ff5c35",
+    "glyph": "spark",
+    "repoUrl": "https://github.com/kamal-hq/ai-call-agent"
+  }
+]
