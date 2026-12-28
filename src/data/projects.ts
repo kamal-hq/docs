@@ -61,6 +61,7 @@ export const manualProjects: Project[] = [
     accent: '#38bdf8',
     glyph: 'signal',
     repoUrl: 'https://github.com/kamal-hq/ai-call-agent',
+    liveUrl: 'https://kamal-ai-call-agent.vercel.app/',
   },
   {
     slug: 'deskconvert',

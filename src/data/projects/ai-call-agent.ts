@@ -19,6 +19,12 @@ export const aiCallAgentDocs: ProjectDocumentation = {
           title: 'Dual voice paths + free-first LLM matrix',
           blocks: [
             {
+              type: 'callout',
+              variant: 'note',
+              title: 'LIVE DEPLOYMENT',
+              text: 'Frontend preview live on Vercel at https://kamal-ai-call-agent.vercel.app/ — full-stack Docker voice server (FastAPI + WebSockets + neural edge-tts + Twilio webhooks) live on Render at https://ai-call-agent-f2wq.onrender.com/.',
+            },
+            {
               type: 'principles',
               items: [
                 {
